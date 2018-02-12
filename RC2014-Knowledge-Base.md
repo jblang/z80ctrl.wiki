@@ -13,7 +13,8 @@
 
 # General
 - [Z80 CPU User Manual](http://www.z80.info/zip/z80cpu_um.pdf)
-- [Z80 Peripherals Manual](http://www.z80.info/zip/um0081.pdf)- [CP/M Manual](http://www.gaby.de/cpm/manuals/archive/cpm22htm/)
+- [Z80 Peripherals Manual](http://www.z80.info/zip/um0081.pdf)
+- [CP/M Manual](http://www.gaby.de/cpm/manuals/archive/cpm22htm/)
 - [MS BASIC-80 Reference Manual](https://archive.org/details/BASIC-80_MBASIC_Reference_Manual)
 - [Programming the Z80](http://www.z80.info/zip/zaks_book.pdf) by Rodnay Zaks
 - [Z80 Assembly Language Programming](https://archive.org/details/Z80_Assembly_Language_Programming_1979_Leventhal)
