@@ -1,4 +1,4 @@
-# RC2014-specific
+# Links
 
 - [RC2014 Website](https://rc2014.co.uk/)
 - [RC2014 Google Group](https://groups.google.com/forum/#!forum/rc2014-z80)
@@ -10,8 +10,6 @@
 - [Decoding RC2014 ROM Labels](https://rc2014.co.uk/1515/decoding-rom-labels/)
 - [RC2014 CP/M Guide](https://rc2014.co.uk/1458/simple-guide-to-getting-cpm-running-on-rc2014/)
 - [RC2014 Module Template](https://rc2014.co.uk/1377/module-template/)
-
-# General
 - [Z80 CPU User Manual](http://www.z80.info/zip/z80cpu_um.pdf)
 - [Z80 Peripherals Manual](http://www.z80.info/zip/um0081.pdf)
 - [CP/M Manual](http://www.gaby.de/cpm/manuals/archive/cpm22htm/)
@@ -20,8 +18,7 @@
 - [Z80 Assembly Language Programming](https://archive.org/details/Z80_Assembly_Language_Programming_1979_Leventhal)
 - [comp.os.cpm](https://groups.google.com/forum/#!forum/comp.os.cpm)
 - [Retrobrew Computers](https://retrobrewcomputers.org/doku.php)
-
-# Software
+- [Scott Baker's Blog](http://www.smbaker.com/category/electronics-projects)
 - [Humongous CP/M Archive](http://www.classiccmp.org/cpmarchives/)
 - [RomWBW](https://github.com/wwarthen/RomWBW)
 - [FoxHollow CP/M Archive](https://web1.foxhollow.ca/cpm/)
