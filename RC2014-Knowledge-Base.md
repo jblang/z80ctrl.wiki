@@ -22,3 +22,12 @@
 - [Humongous CP/M Archive](http://www.classiccmp.org/cpmarchives/)
 - [RomWBW](https://github.com/wwarthen/RomWBW)
 - [FoxHollow CP/M Archive](https://web1.foxhollow.ca/cpm/)
+
+# Schematics
+- [Paged ROM](http://rc2014.co.uk/wp-content/uploads/2017/03/Paged-ROM.pdf)
+- [Dual Clock Module](http://rc2014.co.uk/wp-content/uploads/2017/06/Dual-Clock-1.pdf)
+- [Backplane Pro](http://rc2014.co.uk/wp-content/uploads/2017/04/Backplane-Pro.pdf)
+- [64K RAM](http://rc2014.co.uk/wp-content/uploads/2016/09/64kRAM.pdf)
+- [Dual Serial](http://rc2014.co.uk/wp-content/uploads/2017/06/SIO2.pdf)
+- [Compact Flash](http://rc2014.co.uk/wp-content/uploads/2017/04/CompactFlash.pdf)
+
