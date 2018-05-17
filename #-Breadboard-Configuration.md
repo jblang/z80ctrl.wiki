@@ -1,5 +1,3 @@
-# Z80 to AVR Breadboard Configuration
-
 ## Bill of Materials
 
 - Zilog [Z84C010PEG](http://www.mouser.com/ds/2/450/ps0178-19386.pdf) 10MHz Z80 CPU
