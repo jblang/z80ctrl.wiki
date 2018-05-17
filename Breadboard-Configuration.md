@@ -1,4 +1,4 @@
-The first version of this computer was designed on a breadboard. The [first video](https://www.youtube.com/watch?v=M8EIAxMpA-o) on YouTube explains the design of the breadboarded circuit. I have kept the bill of materials and table of pin-to-pin connections for the original breadboarded circuit in [breadboard.md](breadboard.md) for posterity.
+The first version of this computer was designed on a breadboard. The [first video](https://www.youtube.com/watch?v=M8EIAxMpA-o) on YouTube explains the design of the breadboarded circuit. I have kept the bill of materials and table of pin-to-pin connections for the original breadboarded circuit for posterity.
 
 ## Bill of Materials
 
