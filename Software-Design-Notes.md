@@ -1,3 +1,5 @@
+The layout of the source code is as follows:
+
 - `defines.h` contains the specific ports and pins used for the Z80 bus interface and SPI chip selects.
 - `bus.h` provides macros to set the address and data bus and read or toggle the various control lines. This abstracts control of these signals away from the specific hardware implementation. It should be possible, for example, to port this code to an ATmega2560 without needing an IO expander, simply by modifying `bus.h` and `defines.h`.
 - `disasm.c` contains a function that disassembles a single Z80 instruction. This is called by the real-time debugger and the from-memory diassembler.
