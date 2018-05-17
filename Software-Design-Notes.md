@@ -11,3 +11,5 @@
 - `cli.c` contains the command-line monitor interface for controlling the Z80 and loading memory via the AVR.  
 - The `uart.c` and `uart.h` files borrowed from the avr-libc [stdio demo](http://www.nongnu.org/avr-libc/user-manual/group__stdiodemo.html) allow the use of the C stdio library over serial.
 - `z80ctrl.c` contains the main function that starts initializes the bus and starts the command-line monitor interface. 
+
+The AVR is programmed with the [MightyCore](https://github.com/MCUdude/MightyCore) bootloader to allow it to be reprogrammed through the serial interface.  Although I am using the MightyCore bootloader, I do not use the Arduino libraries; only avr-libc. I use the [fatfs](http://elm-chan.org/fsw/ff/00index_e.html) library to provide access to a FAT32-formatted SD-card containing ROM and disk images for the Z80.
