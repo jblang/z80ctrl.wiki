@@ -14,4 +14,4 @@ Here are some items on my TODO list, just in the order they occurred to me, not 
 - Possibly emulate other disk formats or peripherals.
 - Investigate RomWBW support.
 
- I would welcome suggestions for additional features (although I don't promise I will implement them myself).  I would also be thrilled with pull requests, but if you're interested in working on anything, let's coordinate so we don't duplicate efforts.
+ I would welcome suggestions for additional features (although I don't promise I will implement them myself). Please feel free to submit issues on GitHub. I would also be thrilled with pull requests, but if you're interested in working on anything, let's coordinate so we don't duplicate efforts.
