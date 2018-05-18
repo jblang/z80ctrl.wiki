@@ -35,7 +35,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 # Flashing the Firmware
 
 - I highly recommend using the [MightyCore](https://github.com/MCUdude/MightyCore) bootloader so that the AVR can be programmed over the serial port.
-- Important! If you have the REV1 board, the bootloader must be programmed before it is socketed into the board. REV2 board adds an ISP header.
+- Important! If you have the REV1 board, the AVR must be programmed with the bootloader before it is socketed into the board. REV2 board adds an ISP header.
 - The easiest way to flash the bootloader is using a stand-alone [AVR programmer](https://www.amazon.com/HiLetgo-ATMEGA8-Programmer-USBasp-Cable/dp/B00AX4WQ00/ref=sr_1_1?s=electronics&ie=UTF8&qid=1526615913&sr=1-1&keywords=usbasp) and the [Arduino IDE](https://www.arduino.cc/). 
 - Follow the MightyCore [instructions](https://github.com/MCUdude/MightyCore#how-to-install). Make sure you select the following options in the tools menu:
   - Board: "ATmega1284"
