@@ -1,0 +1,62 @@
+I have created a PCB design for a RC2014 plug-in module. Here are some tips on assembly.
+
+# Ordering an RC2014
+
+The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014.co.uk/) retrocomputer kit.  It requires the following RC2014 components:
+
+- [Backplane Pro](https://www.tindie.com/products/Semachthemonkey/backplane-pro-for-rc2014-z80-homebrew-computer/). The z80ctrl board is not compatible with other backplanes because they lack the necessary control lines.
+- [Z80 CPU v2.1 board](https://www.tindie.com/products/Semachthemonkey/z80-cpu-v21-for-enhanced-bus-rc2014/).
+- [64K RAM board](https://www.tindie.com/products/Semachthemonkey/64k-ram-module-for-rc2014-z80-homebrew-computer/). The jumpers should be configured for a RAM start address of 0000H.
+- The clock, serial, rom, and CF boards are not required, but you may also want to order these if you also plan to run the RC2014 without the z80ctrl board.  A [complete kit](https://www.tindie.com/products/Semachthemonkey/rc2014-pro-homebrew-z80-computer-kit/) is available.
+
+# Obtaining Parts
+
+- You can order PCBs directly on [OSH Park](https://oshpark.com/shared_projects/Bn3c0pEt). 
+- If you want to manufacture them elsewhere, you will need to generate Gerber files from the KiCad project.
+- A [Bill of Materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV2.csv) CSV is available in the repo.  Note that these part numbers are furnished as a convenience and are not necessarily the only parts that will work.
+- The CSV can be uploaded to [Digi-Key](https://www.digikey.com/) or [Mouser](https://www.mouser.com/) to add the items directly to your cart. 
+- The [SD Breakout](https://www.pololu.com/product/2587) board must be ordered directly from Pololu. 
+- [Tayda Electronics](https://www.taydaelectronics.com/) is a cheap source for commodity components (resistors, capacitors, header pins, etc.), but they do not carry the chips used by the RC2014.  Tayda part numbers are also listed in the BOM.
+
+# Assembly Tips
+
+- All KiCad the design files are located in the [hardware](https://github.com/jblang/z80ctrl/tree/master/hardware) subdirectory. 
+- The [schematic](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl.pdf) is available as a PDF in addition to the KiCad files.
+- Refer to the bill of materials and the schematic to match parts to their labels on the PCB.
+- If you are building a REV1 board, refer to the [hardware issues](https://github.com/jblang/z80ctrl/wiki/Known-Hardware-Issues) page for a list of known problems and their fixes.
+- If you are building a REV2 board, these problems should be corrected.  If any new problems are found, they will be added to the hardware issues page.
+- Read through the [z80ctrl board trials and tribulations](https://groups.google.com/forum/#!topic/rc2014-z80/yc8g_ugiseo) thread to see what problems others have encountered, and if you don't see an answer to your problem, feel free to ask.
+- Watch this [YouTube video](https://www.youtube.com/watch?v=_iZxZO_yfaE) for a tour of the PCB.
+- Refer to the photo below:
+
+![Board Image](https://raw.githubusercontent.com/jblang/z80ctrl/master/board.jpg)
+
+# Flashing the Firmware
+
+- I highly recommend using the [MightyCore](https://github.com/MCUdude/MightyCore) bootloader so that the AVR can be programmed over the serial port.
+- Important! If you have the REV1 board, the bootloader must be programmed before it is socketed into the board. REV2 board adds an ISP header.
+- The easiest way to flash the bootloader is using a stand-alone [AVR programmer](https://www.amazon.com/HiLetgo-ATMEGA8-Programmer-USBasp-Cable/dp/B00AX4WQ00/ref=sr_1_1?s=electronics&ie=UTF8&qid=1526615913&sr=1-1&keywords=usbasp) and the [Arduino IDE](https://www.arduino.cc/). 
+- Follow the MightyCore [instructions](https://github.com/MCUdude/MightyCore#how-to-install). Make sure you select the following options in the tools menu:
+  - Board: "ATmega1284"
+  - Pinout: "Standard"
+  - Clock: "20 MHz external"
+  - Compiler LTO: "Disabled (default)"
+  - Variant: "1284P"
+  - BOD: "2.7v"
+  - Port: (the correct port for your ISP)
+  - Programmer: (the type of ISP you are using)
+- If you insist on programming it some other way, make sure you use the [optiboot_flash_atmega1284p_UART0_115200_20000000L.hex](https://raw.githubusercontent.com/MCUdude/MightyCore/master/avr/bootloaders/optiboot_flash/atmega1284p/optiboot_flash_atmega1284p_UART0_115200_20000000L.hex) bootloader file, and that your fuses are set to 0xf7 (low), 0xd6(high), 0xfd (extended). You can use [this page](http://www.engbedded.com/fusecalc/) to see the individual options these fuses correspond to.
+- You will need to use the command-line AVR tools to build the firmware. It does not build from within the Arduino IDE.
+  - You will find avr-gcc and avrdude in the `hardware/tools/avr/bin` subdirectory of your Arduino installation. 
+  - You will also need a version of GNU make ([windows version here](http://gnuwin32.sourceforge.net/packages/make.htm)). 
+  - All the programs must be in your path before you run make.
+  - On Linux (or [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)), you can also install gcc-avr, avr-libc, avrdude, and make packages.
+- Connect the SERIAL1 header to a USB serial adapter and check which COM port it shows up as.  Edit the Makefile to change the port used by avrdude to match.  Run `make install` in the repo directory.
+- If all goes well, your z80ctrl board should now be functional. Connect a terminal to the correct COM port at 115200, and you should be greeted with a `z80ctrl` prompt.
+- If you have problems, double check your hardware. Are there cold joints or bridges? Are you running into something on the list of known issues?  Also, double-check that you have programmed the correct fuse bits (see above).
+
+# Installing Software
+
+- Format an SD card as FAT32. Copy the [hello.hex](https://raw.githubusercontent.com/jblang/z80ctrl/master/hello.hex) file to it.  Put the card in your z80ctrl board and reset it.  Type `dir` to confirm that it can read the card.  If so, run `loadhex hello.hex` and then `run 100`.  If everything is working correctly, `hello, world` will be printed out.
+- Look at the list of [Compatible Z80 Software](https://github.com/jblang/z80ctrl/wiki/Compatible-Z80-Software). I recommend downloading [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) from Peter Schorn's [website](https://schorn.ch/altair_4.php).  Copy cpm2.dsk to your SD card. Run `mount 0 cpm2.dsk` to mount the drive and `sboot` to boot it. You should get an `A>`. 
+- Now download more software and have fun!
