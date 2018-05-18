@@ -17,6 +17,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 - The CSV can be uploaded to [Digi-Key](https://www.digikey.com/) or [Mouser](https://www.mouser.com/) to add the items directly to your cart. 
 - The [SD Breakout](https://www.pololu.com/product/2587) board must be ordered directly from Pololu. 
 - [Tayda Electronics](https://www.taydaelectronics.com/) is a cheap source for commodity components (resistors, capacitors, header pins, etc.), but they do not carry the chips used by the RC2014.  Tayda part numbers are also listed in the BOM.
+- For headers, I recommend buying 40-pin header and breaking it apart as needed. This is less expensive than buying individual pieces with the correct amount of pins for each connector.
 
 # Assembly Tips
 
