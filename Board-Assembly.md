@@ -1,4 +1,4 @@
-I have created a PCB design for a RC2014 plug-in module. Here are some tips on assembly.
+Here are some tips on assembling the z80ctrl board for the RC2014.
 
 # Ordering an RC2014
 
