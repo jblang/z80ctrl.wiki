@@ -47,7 +47,7 @@ z80ctrl>mount
 usage: mount <drive #> <filename>
 ```
 
-The `dir` command will list the files available on the SD card.  Directories are indicated by a trailing `/`.  We can list the files within a directory by specifying it on `dir` command.
+The `dir` command will list the files available on the SD card.  Directories are indicated by a trailing `/`.  We can list the files within a directory by passing the directory name to the `dir` command.
 
 ```
 z80ctrl>dir
