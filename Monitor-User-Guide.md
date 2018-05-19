@@ -13,7 +13,7 @@ The AVR firmware contains a built-in monitor program to allow control of the Z80
 
 # Example Debugging Session
 
-Load hello world program from a Intel hex file.
+First, we'll load hello world program from a Intel hex file.  The load process prints out a message for each line in the hex file showing how many bytes were loaded and to what address. At the end of the process, the total number of bytes loaded is displayed.
 
 ```
 z80ctrl>loadhex hello.hex
@@ -23,7 +23,8 @@ loaded 0x10 bytes to 0x0110
 loaded 0x0D bytes to 0x0120
 loaded 0x002D bytes total
 ```
-Show a hex dump of the program. ASCII is shown to the right. You can see the "hello, world" string that the program displays.  Dots are used for non-printable characters.
+
+We can show a hex dump of the program starting at address 100 and see the bytes that were loaded in. ASCII is shown to the right. You can see the "hello, world" string that the program displays.  Dots are used for non-printable characters.
 
 ```
 z80ctrl>dump 100
@@ -46,7 +47,7 @@ z80ctrl>dump 100
 01F0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
 ```
 
-Disassemble the program. The disassembler output shows the hex address (4 digits), followed by the hex bytes of the instruction (2 digits per byte), then the ASCII representation of those bytes. Again dots are used for non-printable characters.  Starting at address `011e`, the program ends and the string data begins. The disassembler has now way of knowing this is not code, but the ASCII output helps you recognize that it's a string.
+Now we can disassemble the program from memory. The disassembler output shows the hex address (4 digits), followed by the hex bytes of the instruction (2 digits per byte), then the ASCII representation of those bytes. Again dots are used for non-printable characters.  Starting at address `011e`, the program ends and the string data begins. The disassembler has now way of knowing this is not code, but the ASCII output helps you recognize that it's a string.
 
 ```
 z80ctrl>disasm 100 130
@@ -86,7 +87,7 @@ z80ctrl>disasm 100 130
 012f  00               .      NOP
 0130  00               .      NOP
 
-Enable watches on bus activity and opcode fetches and then display status. If no address is specified, the entire address range is used.
+Now we enable watches on bus activity and opcode fetches and then display the watch status. If no address is specified, the entire address range is used.
 
 ```
 z80ctrl>watch bus
@@ -106,7 +107,7 @@ usage:
         watch off to disable all
 ```
 
-Enable breaks on IO writes and display status:
+We also enable breaks on IO writes and display the status to confirm:
 
 ```
 z80ctrl>break iowr
@@ -124,7 +125,10 @@ usage:
         break off to disable all
 ```
 
-Debug the program. Bus watch shows the bus status for every T cycle. The values of the address and data bus are shown, then the status of the control lines: rd/wr/rfsh (read, write refresh) mem/io (memory or IO request), m1 (start of a machine cycle), and so on.  After the entire instruction and its operands has been fetched, the disassembled instruction is displayed, along with the start address.
+Now we will debug the program starting at address 100. The bus watch we enabled shows the bus status for every T cycle. The values of the address and data bus are shown, then the status of the control lines: rd/wr/rfsh (read, write refresh) mem/io (memory or IO request), m1 (start of a machine cycle), and so on.  
+
+Because we also enabled watches on opfetch, each instruction is disassembled in real time as it is executed by the Z80. 
+ The mnemonic and operands are displayed after the full instruction and its operands have been fetched.  In front of the mnemonic, the starting address of the instruction is displayed.
 
 ```
 z80ctrl>debug 100
@@ -297,7 +301,7 @@ z80ctrl>s
         0110    INC HL
 ```
 
-You can see that only enough bus were run to execute a single instruction. We can continue stepping through a few more instructions.
+You can see that only enough bus cycles were run to execute a single instruction. We can continue stepping through a few more instructions, one at a time.
 
 ```
 z80ctrl>s
@@ -558,7 +562,7 @@ z80ctrl>c
 e       6511 65 e
 ```
 
-Now we'll disable bus watching, so only instructions are still being watched.  Now if we single-step, it only shows the instruction and the address it started with. The bus cycles used to fetch the instruction are not shown.
+Now we'll disable bus watching, but instruction execution is still being watched.  Now if we single-step, it only outputsthe instruction and the address it started with. The bus cycles used to fetch the instruction are not shown.
 
 ```
 z80ctrl>watch bus off
@@ -602,7 +606,7 @@ lz80ctrl>c
         011a    POP AF
         011b    OUT (11H),A
 ```
-We stopped again on an IO write, which is outputting the second l in hello world.  If we're finished debugging, we can `run` the program, and it will continue running at full speed from the location where execution was stopped.  Breakpoints and watches are ignored while running at full speed. The program finishes printing out "o, world". Once the program finishes, it executes a HALT instruction, which stops the Z80 and automatically returns control to the monitor.
+We stopped again on an IO write, which is outputting the second l in hello world.  When we're finished debugging, we can `run` the program, and it will continue running at full speed from the location where execution was stopped.  Breakpoints and watches are ignored while running at full speed. The program finishes printing out "o, world". Once the program finishes, it executes a HALT instruction, which stops the Z80 and automatically returns control to the monitor.
 
 ```
 lz80ctrl>run
