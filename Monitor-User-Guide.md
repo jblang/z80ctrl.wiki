@@ -86,6 +86,7 @@ z80ctrl>disasm 100 130
 012e  00               .      NOP
 012f  00               .      NOP
 0130  00               .      NOP
+```
 
 Now we enable watches on bus activity and opcode fetches and then display the watch status. If no address is specified, the entire address range is used.
 
