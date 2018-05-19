@@ -1,19 +1,71 @@
 # Monitor Commands
 
-The AVR firmware contains a built-in monitor program to allow control of the Z80.  When the AVR starts up, it presents a `z80ctrl>` prompt. The following commands are provided:
+When the monitor starts up, it displays the version and then prompts for input with `z80ctrl>`.
 
-- Dump, disassemble, or fill memory (`dump`, `disasm`, `fill`)
-- List files on the SD card (`dir`)
-- Load and save Intel HEX files (`loadhex`, `savehex`)
-- Mount, unmount, and boot from disk images (`mount`, `unmount`, `sboot`, `dboot`)
-- Set breakpoints and watchpoints, and debug a program (`break`, `watch`, `debug`, `step`)
-- Start the Z80 running from any address (`run`)
-- Clear the screen (`cls`)
-- List available commands (`help`)
+```
+z80ctrl 0.9 by J.B. Langston
 
-# Example Debugging Session
 
-First, we'll load hello world program from a Intel hex file.  The load process prints out a message for each line in the hex file showing how many bytes were loaded and to what address. At the end of the process, the total number of bytes loaded is displayed.
+type help to list available commands
+z80ctrl>
+```
+
+We can type `help` to get a list of available commands.  Each command is shown followed by a short description.
+
+```
+z80ctrl>help
+available commands:
+altmon  run altmon 8080 monitor
+bus     display low-level bus status
+break   set breakpoints
+c       shorthand to continue debugging
+cls     clear screen
+dboot   boot disk using Altair disk bootloader
+debug   debug code at address
+dir     shows directory listing
+disasm  disassembles memory location
+dump    dump memory in hex and ascii
+fill    fill memory with byte
+help    list available commands
+loadhex load intel hex file to memory
+mount   mount a disk image
+run     execute code at address
+reset   reset the processor, with optional vector
+savehex save intel hex file from memory
+sboot   boot disk using SIMH bootloader
+s       shorthand for step
+step    step processor N cycles
+unmount unmount a disk image
+watch   set watch points
+z80ctrl>
+```
+
+Any command that requires options will display its usage if you try to run it without any options.
+
+```
+z80ctrl>mount
+usage: mount <drive #> <filename>
+```
+
+The `dir` command will list the files available on the SD card.  Directories are indicated by a trailing `/`.  We can list the files within a directory by specifying it on `dir` command.
+
+```
+z80ctrl>dir
+SYSTEM~1/     SCMON.HEX     HELLO.HEX     CPM2S.DSK     Z80OPS.HEX
+CPM2D.DSK     SIMH/         DBL/
+8 item(s)
+z80ctrl>dir dbl
+CPM1-24K.DSK  CPM1-48K.DSK  CPM2-48K.DSK  CPM2-56K.DSK  CPM2-63K.DSK
+CPM2B24K.DSK  CPM2B63K.DSK  GAMES.DSK     KERMIT.DSK    SUPERC~1.DSK
+SYSDEV.DSK    SYSGEN.DSK    WORDSTAR.DSK  ZORK.DSK      BASCOM.DSK
+BASGAMES.DSK  BDSC.DSK
+17 item(s)
+z80ctrl>
+```
+
+# Loading and Running Programs
+
+z80ctrl supports loading and saving memory to and from Intel hex files.  The load process prints out a message for each line in the hex file showing how many bytes were loaded and to what address. At the end of the process, the total number of bytes loaded is displayed.
 
 ```
 z80ctrl>loadhex hello.hex
@@ -24,7 +76,188 @@ loaded 0x0D bytes to 0x0120
 loaded 0x002D bytes total
 ```
 
-We can show a hex dump of the program starting at address 100 and see the bytes that were loaded in. ASCII is shown to the right. You can see the "hello, world" string that the program displays.  Dots are used for non-printable characters.
+Once the program is loaded, it can be run.
+
+```
+z80ctrl>run 100
+hello, world
+```
+
+This program has a halt instruction at the end, which stops the Z80 processor and returns control to the monitor.
+
+# Booting CP/M
+
+z80ctrl is compatible with unmodified CP/M disk images from the SIMH project and the Altair Clone project.  Disks are mounted by giving a drive number followed by the file to mount on that drive.  z80ctrl supports up to 26 drives (0-25), which correspond to drive letters A-Z in CP/M.  However, depending on the CP/M BIOS, it may not support more than several drives. 
+
+The disk image mounted in drive A: (0) can be booted from.  There are two bootloaders: one for SIMH disk images (`sboot`), and one for DBL disk images used by the Altair Clone project (`dboot`).  Disk images must be booted using the appropriate bootloader.
+
+We will mount a CP/M 2.2 disk image from the SIMH project on A: and a secondary disk with some games on drive B:, then boot CP/M.
+
+```
+z80ctrl>mount 0 simh/cpm2.dsk
+z80ctrl>mount 1 simh/games.dsk
+z80ctrl>sboot
+
+64K CP/M Version 2.2 (SIMH ALTAIR 8800, BIOS V1.27, 2 HD, 02-May-2009)
+
+A>
+```
+
+We can list the files on the drive, and run one of the programs:
+
+```
+A>dir
+A: ASM      COM : BDOS     MAC : SYSCPM2  SUB : BOOT     MAC
+A: SYSCPM2Z SUB : CBIOSX   MAC : CCP      MAC : CCPZ     MAC
+A: CCPZ     TXT : CFGCCP   LIB : CFGCCPZ  LIB : COPY     COM
+A: CPU      COM : CPU      MAC : CREF80   COM : DDT      COM
+A: DDTZ     COM : MOVER    MAC : DO       COM : DSKBOOT  MAC
+A: DUMP     COM : ED       COM : ELIZA    BAS : EX       MAC
+A: EX       SUB : EX8080   COM : EXZ80ALL COM : EXZ80DOC COM
+A: FORMAT   COM : GO       COM : HALT     COM : PRELIM   MAC
+A: HDSKBOOT MAC : L80      COM : LADDER   COM : LADDER   DAT
+A: LIB80    COM : LOAD     COM : LS       COM : LU       COM
+A: M80      COM : MBASIC   COM : MC       SUB : MCC      SUB
+A: MCCL     SUB : OTHELLO  COM : PIP      COM : EC8080   LIB
+A: PRELIM   COM : ECZ80ALL LIB : RSETSIMH COM : RSETSIMH MAC
+A: ECZ80DOC LIB : SID      COM : BOOT     COM : STAT     COM
+A: SUBMIT   COM : SURVEY   COM : SURVEY   MAC : SPEED    COM
+A: SYSCOPY  COM : URL      COM : TIMER    COM : TIMER    MAC
+A: UNCR     COM : UNERA    COM : UNERA    MAC : USQ      COM
+A: W        COM : WM       COM : WM       HLP : WORM     COM
+A: XSUB     COM : ZAP      COM : ZSID     COM : ZTRAN4   COM
+A: BOOTGEN  COM : DIF      COM : HDIR     COM : R        COM
+A: SHOWSEC  COM : XFORMAT  COM
+
+A>survey
+                *** System Survey (June 82) ***
+
+Drive A: 746K bytes in 103 files with 246K bytes remaining
+
+Memory map:
+0       8       16      24      32      40      48      56      64
+|       |       |       |       |       |       |       |       |
+ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTCCCBBBB
+T=TPA   C=CPM   B=BIOS or unassigned    R=ROM or bad
+BIOS at F203    iobyte E5       drive 00        BDOS at E406
+
+65535 Bytes RAM         0 Bytes ROM             58374 Bytes in TPA
+0 Bytes Empty           65535 Total Active Bytes
+
+Active I/O ports:
+08 09 0A
+10 11
+5 Ports active
+
+A>
+```
+
+Now we can switch to the B: drive and look at the files on the second disk we mounted.
+
+```
+B>dir
+B: ADVT     DAT : ADVDDIA  SAV : ADVDDOM  SAV : ADVI     DAT
+B: ADVI     PTR : ADVT     PTR : ADV      COM : CATCHUM  COM
+B: CREDITS      : QT       ASM : QTERMR   PAT : QTERMW   PAT
+B: README   1ST : CATCHUM  DAT : ROGUE    COM : WORTE    TXT
+B: ROGUE    DOC : ROGUE    NOT : SCREEN   001 : SCREEN   002
+B: SCREEN   003 : SCREEN   004 : SCREEN   005 : SCREEN   006
+B: SCREEN   007 : SCREEN   008 : SCREEN   009 : SCREEN   010
+B: SCREEN   011 : SCREEN   012 : SCREEN   013 : SCREEN   014
+B: SCREEN   015 : SCREEN   016 : SCREEN   017 : SCREEN   018
+B: SCREEN   019 : SCREEN   020 : SCREEN   021 : SCREEN   022
+B: SCREEN   023 : SCREEN   024 : SCREEN   025 : SCREEN   026
+B: SCREEN   027 : SCREEN   028 : SCREEN   029 : SCREEN   030
+B: SCREEN   031 : SCREEN   032 : SCREEN   033 : SCREEN   034
+B: SCREEN   035 : SCREEN   036 : SCREEN   037 : SCREEN   038
+B: SCREEN   039 : SCREEN   040 : SCREEN   041 : SCREEN   042
+B: SCREEN   043 : SCREEN   044 : SCREEN   045 : SCREEN   046
+B: SCREEN   047 : SCREEN   048 : SCREEN   049 : SCREEN   050
+B: WANDERER COM : WANDERER DOC : LADDER   COM : LADDER   DAT
+B: WORM     COM
+```
+
+If we attempt to access a drive that has not been mounted, we will get a `Bad Sector` error:
+
+```
+B>c:
+Bdos Err On C: Bad Sector
+```
+
+We can halt CP/M using the halt button on the z80ctrl board.  The `z80ctrl>` prompt is displayed again.  Now, we will mount and run some disks using the Altair Disk Boot Loader format.
+
+```
+z80ctrl>mount 0 dbl/cpm2b63k.dsk
+z80ctrl>mount 1 dbl/zork.dsk
+z80ctrl>dboot
+
+
+63K CP/M 2.2b v2.0
+For Altair 8" Floppy
+
+A>dir
+A: L80      COM : LADDER   COM : ED       COM : ASM      COM
+A: DUMP     COM : XSUB     COM : PCGET    COM : LS       COM
+A: SUBMIT   COM : LOAD     COM : SURVEY   COM : VIEW     COM
+A: LADDER   DAT : LUNAR    BAS : M80      COM : MAC      COM
+A: MBASIC   COM : PIP      COM : STAT     COM : DDT      COM
+A: IOBYTE   TXT : NSWP     COM : SYSGEN   COM : AFORMAT  COM
+A: MOVCPM8  COM : OTHELLO  COM : STARTRK  BAS : TICTAK   BAS
+A: WM       COM : WM       HLP : CRC      COM : PCPUT    COM
+A: ACOPY    COM : STARINS  BAS : DOWNLOAD COM
+A>b:
+B>dir
+B: ZORK1    COM : ZORK1    DAT : ZORK2    DAT : ZORK3    DAT
+B: ZORK2    COM : ZORK3    COM
+B>zork1
+ZORK I: The Great Underground Empire
+Copyright (c) 1981, 1982, 1983 Infocom, Inc. All rights
+reserved.
+ZORK is a registered trademark of Infocom, Inc.
+Revision 88 / Serial number 840726
+
+West of House
+You are standing in an open field west of a white house, with
+a boarded front door.
+There is a small mailbox here.
+
+>
+```
+
+If we try to boot a disk image with the wrong boot loader, it will hang.  We can get back to the `z80ctrl>` prompt by pressing the halt button on the board.
+
+```
+z80ctrl>mount 0 dbl/cpm2b63k.dsk
+z80ctrl>sboot
+```
+
+# Example Debugging Session
+
+Sometimes before a debugging session, it's helpful to clear out memory. We can do this with the fill command, and then use dump to confirm that it was cleared.
+
+```
+z80ctrl>fill 0 ffff 0
+z80ctrl>dump 100
+0100 01ff
+0100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0110: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0120: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0130: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0140: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0150: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0160: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0170: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0190: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01A0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01B0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01C0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01D0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01E0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01F0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+```
+
+Now we can reload the hello world program and show another hex dump of the program starting at address 100 and see the bytes that were loaded in. ASCII is shown to the right. You can see the "hello, world" string that the program displays.  Dots are used for non-printable characters.
 
 ```
 z80ctrl>dump 100
@@ -615,4 +848,4 @@ o, world
 z80ctrl>
 ```
 
-Watch this [YouTube video](https://www.youtube.com/watch?v=5hJ0k5ZuQRE) for a demo of the monitor software.
+I have also made [YouTube video](https://www.youtube.com/watch?v=5hJ0k5ZuQRE) demonstrating the monitor software.
