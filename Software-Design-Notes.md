@@ -1,22 +1,16 @@
-# Configuration
-
-[defines.h](https://github.com/jblang/z80ctrl/blob/master/defines.h) contains various compile-time configuration options:
-- GPIO ports and pin numbers for various bus signals.
-- A few others such as baud rate and number of emulated drives are also configured here.
-
 # Z80 Bus Control
 
-- [bus.h](https://github.com/jblang/z80ctrl/blob/master/bus.h) provides macros to set the address and data bus and read or toggle the various control lines. This abstracts control of these signals away from the specific hardware implementation. It should be possible, for example, to port this code to another microcontroller simply by modifying `bus.h` and `defines.h` (for example ATmega2560 without an IO expander).
+- [bus.h](https://github.com/jblang/z80ctrl/blob/master/bus.h) provides macros to set the address and data bus and read or toggle the various control lines. This abstracts control of these signals away from the specific hardware implementation. It should be possible to port z80ctrl to another microcontroller simply by modifying `bus.h` (for example ATmega2560 without an IO expander).
 - [bus.c](https://github.com/jblang/z80ctrl/blob/master/bus.c) builds on top of these macros to provide functions to intialize the bus, control the clock, and enter and exit bus-master mode.
 - [memory.c](https://github.com/jblang/z80ctrl/blob/master/memory.c) contains functions to read and write to the external SRAM that is shared with the Z80.  For now, it also contains several higher-level memory related functions such as memory hex dump that probably belong elsewhere.
 - [z80.c](https://github.com/jblang/z80ctrl/blob/master/z80.c) contains the Z80 real-time debugger and the run loop for the Z80 that handles IO requests.
 
 # Peripherals
 
-- [spi.c](https://github.com/jblang/z80ctrl/blob/master/spi.c) contains a few simple functions for initializing the SPI bus and transferring data. These functions are used by higher-level functions specific to the IO expander and SD card.
+- [spi.h](https://github.com/jblang/z80ctrl/blob/master/spi.h) contains the pin definitions for the SPI functions and macros for controlling the SPI chip selects. [spi.c](https://github.com/jblang/z80ctrl/blob/master/spi.c) contains a few simple functions for initializing the SPI bus and transferring data. These functions are used by higher-level functions specific to the IO expander and SD card.
 - [iox.h](https://github.com/jblang/z80ctrl/blob/master/iox.h) contains register definitions for the MCP23S17 I/O expander that were taken from its datasheet. [iox.c](https://github.com/jblang/z80ctrl/blob/master/iox.c) provides some simple utility functions to make reading and writing these registers a little easier.
 - [mmc_avr_spi.c](https://github.com/jblang/z80ctrl/blob/master/mmc_avr_spi.c) contains the low-level SPI interface with the SD card that is used by FatFS. This code comes from the FatFS example project.
-- [uart.c](https://github.com/jblang/z80ctrl/blob/master/uart.c) contains `uart_putc` and `uart_getc` functions that store data to be sent or received in ring buffers. Receive and transmit interrupt service routines write and read data to and from these buffers. The implementation of the ring buffers comes from the FatFS AVR demo project.  These low-level functions are wrapped in a higher level line editing function borrowed from the avr-libc [stdio demo](http://www.nongnu.org/avr-libc/user-manual/group__stdiodemo.html).  
+- [uart.c](https://github.com/jblang/z80ctrl/blob/master/uart.c) implements an interrupt-driven UART FIFO using ring buffers. The `uart_getc` and `uart_putc` insert and remove characters from RX and TX FIFOS.  These low-level functions are wrapped in a higher level "cooked" terminal mode implementation in `uart_getchar` and `uart_putchar`.  The UART is initialized to a particular baud rate using `uart_init`.
 
 # Filesystem
 
