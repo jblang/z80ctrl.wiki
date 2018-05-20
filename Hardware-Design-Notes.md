@@ -4,11 +4,9 @@
 
 The ATmega1284p doesn't have enough I/O to interface with all of the Z80's bus lines, so I used an I/O expander to provide two additional 8-bit I/O ports.  I have tried to optimize performance by connecting the most critical signals directly to the AVR, and the rest to the I/O expander.  The AVR has direct connections for the LSB of the address bus, the data bus, and the control lines which need to be sampled during the critical code path: IORQ, RD, WR, M1 and HALT.  
 
-The MSB of the address bus and the remaining control lines--MREQ, INT, NMI, RESET, BUSRQ, and BUSACK--are on the I/O expander. This arrangement allows the AVR to do faster DMA than would be possible if the entire address bus were on the I/O expander. MREQ only has to be lowered once per transfer, and with just the upper 8 bits of the address on the expander, the the slower SPI interface only has to change the MSB of the address bus once every 256 bytes of memory instead of for every byte. 
+The MSB of the address bus and the remaining control lines--MREQ, INT, NMI, RESET, BUSRQ, and BUSACK--are on the I/O expander. Since BUSREQ and MREQ only have to be lowered once per memory transfer, and the upper 8 bits of the address bus only have to change once every 256 bytes, this arrangement is not a major limiting factor for DMA transfer speed.
 
-PB0 on the AVR is used as an output to flash an LED by the bootloader, so it cannot safely be connected to an output signal on the Z80. Therefore, is connected to the IOACK line on the 74HCT74, which can be safely used as an output during the boot process.
-
-Aside from the constraints above, pin assignments were chosen to ease routing of traces between the chips and the pins on the RC2014 bus.  
+PB0 on the AVR is used as an output to flash an LED by the bootloader, so it cannot safely be connected to an output signal on the Z80. Therefore, is connected to the reset line on the 74HCT74, which can be safely used as an output during the boot process. Aside from the constraints above, pin assignments were chosen to ease routing of traces between the chips and the pins on the RC2014 bus.  
 
 # Clock Generation
 
