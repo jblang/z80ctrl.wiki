@@ -23,10 +23,10 @@
 - I use the [FatFS](http://elm-chan.org/fsw/ff/00index_e.html) library to provide access to a FAT32-formatted SD-card containing ROM and disk images for the Z80. FatFS comprises the files `ff.c`, `ffsystem.c`, `ffunicode.c`, and `mmc_avr_spi.c`.
 
 # Disk Emulation
-- The disk emulation in `diskemu.c` is based on heavily modified code from the [SIMH](https://github.com/simh/simh) [AltairZ80](https://github.com/simh/simh/tree/master/AltairZ80) emulator. 
-- `diskemu.c` emulates an Altair 88-DISK controller to allow running CP/M and other disk-based programs.
-- The `dboot` command uses the [Altair Disk Boot Loader](http://altairclone.com/downloads/roms/DBL.ASM) that I found on the [Altair Clone Project](http://altairclone.com/)'s site.
-- The `sboot` command uses the bootloader from the Altair Z80 emulator, the source for which was found in the DISKBOOT.MAC file on the CP/M 2.2 disk image distributed on [Peter Schorn](https://schorn.ch/altair_4.php)'s website. 
+- [diskemu.c](https://github.com/jblang/z80ctrl/blob/master/diskemu.c) emulates an Altair 88-DISK controller and is based on code from the [SIMH](https://github.com/simh/simh) [AltairZ80](https://github.com/simh/simh/tree/master/AltairZ80) emulator. IORQs to the standard 88-DISK registers select sectors, check status, and cause bytes to be read or written to the file that has been mounted on the emulated drive.
+- The emulated drive is compatible with disk images from both SIMH and the Altair Clone project.  Each disk format requires a different bootloader.
+  - The `dboot` command uses the [Altair Disk Boot Loader](http://altairclone.com/downloads/roms/DBL.ASM) that I found on the [Altair Clone Project](http://altairclone.com/)'s site.
+  - The `sboot` command uses the bootloader from the Altair Z80 emulator, the source for which was found in the DISKBOOT.MAC file on the CP/M 2.2 disk image distributed on [Peter Schorn](https://schorn.ch/altair_4.php)'s website. 
 
 
 # z80ctrl Monitor
