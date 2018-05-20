@@ -2,6 +2,6 @@ Welcome to the z80ctrl Wiki.  New users want to start with the [Board Assembly I
 
 For those interested in a deeper dive on how the z80ctrl works, check out the [Hardware](https://github.com/jblang/z80ctrl/wiki/Hardware-Design-Notes) and [Software](https://github.com/jblang/z80ctrl/wiki/Software-Design-Notes) Design Notes.  If you're feeling adventurous and don't want to invest in an RC2014, you can also check out the [Breadboard Instructions](https://github.com/jblang/z80ctrl/wiki/Breadboard-Instructions) for the first prototype that I built.
 
-Finally, for a preview of what I have in mind for the future of z80ctrl, check out the [Planned Features](https://github.com/jblang/z80ctrl/wiki/Planned-Features) page.  I'll probably be adding additional pages over time, so also be sure to check the full list of pages at the right.
+Finally, for a preview of what I have in mind for the future of z80ctrl, check out the [Planned Features](https://github.com/jblang/z80ctrl/wiki/Planned-Features) page.  
 
-Here's hoping you find the new documentation useful! Don't hesitate to file an issue if you have any feedback.
+I'll probably be adding additional pages over time, so also be sure to check the full list of pages at the right. Here's hoping you find the new documentation useful! Don't hesitate to file an issue if you have any feedback.
