@@ -286,7 +286,7 @@ z80ctrl>dump 100
 01F0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
 ```
 
-Now we can disassemble the program from memory. The disassembler output shows the hex address (4 digits), followed by the hex bytes of the instruction (2 digits per byte), then the ASCII representation of those bytes. Again dots are used for non-printable characters.  Starting at address `011e`, the program ends and the string data begins. The disassembler has now way of knowing this is not code, but the ASCII output helps you recognize that it's a string.
+Now we can disassemble the program from memory. The disassembler output shows the hex address (4 digits), followed by the hex bytes of the instruction (2 digits per byte), then the ASCII representation of those bytes. Again dots are used for non-printable characters.  Starting at address `011e`, the program ends and the string data begins. The disassembler has no way of knowing this is not code, but the ASCII output helps you recognize that it's a string.
 
 ```
 z80ctrl>disasm 100 130
