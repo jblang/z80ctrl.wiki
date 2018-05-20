@@ -1,4 +1,4 @@
-# Z80 Bus Control
+# Bus Control
 
 - [bus.h](https://github.com/jblang/z80ctrl/blob/master/bus.h) provides macros to set the address and data bus and read or toggle the various control lines. This abstracts control of these signals away from the specific hardware implementation. It should be possible to port z80ctrl to another microcontroller simply by modifying the macros here (for example ATmega2560 without an IO expander).
 - [bus.c](https://github.com/jblang/z80ctrl/blob/master/bus.c) builds on top of these macros to provide functions to intialize the bus, control the clock, and enter and exit bus-master mode.
@@ -25,7 +25,7 @@
   - [simhboot.h](https://github.com/jblang/z80ctrl/blob/master/simhboot.h) contains Z80 machine code for the [SIMH bootloader](https://github.com/jblang/z80ctrl/blob/master/simhboot.asm), the source for which was found in the DISKBOOT.MAC file on the SIMH CP/M 2.2 disk image on the [AltairZ80](https://schorn.ch/altair.html) website. 
 
 
-# z80ctrl Monitor
+# Monitor
 - [cli.c](https://github.com/jblang/z80ctrl/blob/master/cli.c) contains the command-line monitor interface. The `cli_loop` function reads a line from the UART and tokenizes the command.  It looks the command names up in a table and calls the corresponding function via a function pointer.  The main loop passes parameters to all the functions via a standard argc/argv mechanism. It is up to each function to parse and interpret the individual parameters.
 - [disasm.c](https://github.com/jblang/z80ctrl/blob/master/disasm.c) contains the `disasm` function that disassembles a single instruction. It uses a large if-else tree to decode general classes of instructions, and then uses lookup tables for specific registers, condition codes, ALU operations, etc. `disasm` pulls in bytes as needed via a function pointer that is passed to it, allowing it to receive instructions from different sources. This file also contains `disasm_mem`  function which reads data from the external SRAM into a buffer and calls `disasm` to disassemble each instruction. `disasm` is also called by the debugger in `z80.c` to perform real-time disassembly of instructions as they execute.
 - [ihex.c](https://github.com/jblang/z80ctrl/blob/master/ihex.c) contains functions to read and write individual Intel HEX records.  Driver functions in `cli.c` that read records from either the terminal or a file and call these functions on each one. 
