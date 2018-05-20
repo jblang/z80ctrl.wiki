@@ -12,7 +12,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 # Obtaining Parts
 
 - You can order PCBs directly on [OSH Park](https://oshpark.com/shared_projects/Bn3c0pEt). 
-- If you want to manufacture them elsewhere, you will need to generate Gerber files from the KiCad project.
+- If you want to manufacture them elsewhere, you will need to generate Gerber files from the KiCad project. All KiCad design files are located in the [hardware](https://github.com/jblang/z80ctrl/tree/master/hardware) subdirectory. 
 - A [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV2.csv) CSV is available in the repo.  Note that these part numbers are furnished as a convenience and other parts with similar values will usually work.
 - The CSV can be uploaded to [Digi-Key](https://www.digikey.com/) or [Mouser](https://www.mouser.com/) to add the items directly to your cart. 
 - The [SD Breakout](https://www.pololu.com/product/2587) board must be ordered directly from Pololu. 
@@ -21,7 +21,6 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 
 # Assembly Tips
 
-- All KiCad design files are located in the [hardware](https://github.com/jblang/z80ctrl/tree/master/hardware) subdirectory. 
 - Refer to the [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV2.csv) and the [schematic](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl.pdf) to match parts to their labels on the PCB.
 - If you are building a REV1 board, refer to the [hardware issues](https://github.com/jblang/z80ctrl/wiki/Known-Hardware-Issues) page for a list of known problems and their fixes.
 - If you are building a REV2 board, these problems should be corrected.  If any new problems are found, they will be added to the hardware issues page.
