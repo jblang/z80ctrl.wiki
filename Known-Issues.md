@@ -5,3 +5,7 @@
 - The DTR trace near the edge of the board runs too close to the Serial 1 pads. On some boards, the solder mask near the ground pin does not cover the DTR trace, so a solder bridge can short them together. This can prevent the AVR from automatically resetting when programmed by avrdude and can damage the serial to USB adapter.  This issue occurred on two of the three OSH Park-manufactured boards that I received. Other boards built by Seeed Studio using the same design files did not exhibit this problem.  The problem can be fixed by cutting the Serial 1 DTR trace on either side of the GND pad and soldering a bodge wire from the DTR pad of the Serial 1 connector to the DTR pad of C7.
 
 These defects have been corrected in the updated KiCad design files as of May 2018, but the new design is untested. If you have either positive or negative experiences using the new design files, please let me know.  The original design is available under the REV1 tag and all known defects can be worked around using the techniques described above.
+
+# All Boards
+
+- It is possible for the serial connection to provide enough leakage current to keep the SD card powered and therefore it may not be reset properly on power up.  If the main RC2014 power switch is turned off and the serial adapter remains connected, the SD card may not work when the RC2014 is turned back on.  To fix this, either momentarily disconnect the serial adapter to remove all power to the board, or eject and reinsert the SD card to remove power and reset it.
