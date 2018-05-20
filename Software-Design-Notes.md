@@ -20,7 +20,7 @@
 
 # Disk Emulation
 - [diskemu.c](https://github.com/jblang/z80ctrl/blob/master/diskemu.c) emulates an Altair 88-DISK controller and is based on code from the [SIMH](https://github.com/simh/simh) [AltairZ80](https://github.com/simh/simh/tree/master/AltairZ80) emulator. IORQs to the standard 88-DISK registers select sectors, check status, and cause bytes to be read or written to the file that has been mounted on the emulated drive.
-- The emulated drive is compatible with both original Altair disk images, and the format used by the SIMH AltairZ80 emulator.  Each disk format requires a different bootloader that runs on the Z80.
+- The emulated drive is compatible with original Altair disk images and the format used by the SIMH AltairZ80 emulator.  Each disk format requires a different bootloader that runs on the Z80.
   - [dbl.h](https://github.com/jblang/z80ctrl/blob/master/dbl.h) contains Z80 machine code for the [Altair Disk Boot Loader](https://github.com/jblang/z80ctrl/blob/master/dbl.asm) that I found on the [Altair Clone Project](http://altairclone.com/)'s site.
   - [simhboot.h](https://github.com/jblang/z80ctrl/blob/master/simhboot.h) contains Z80 machine code for the [SIMH bootloader](https://github.com/jblang/z80ctrl/blob/master/simhboot.asm), the source for which was found in the DISKBOOT.MAC file on the SIMH CP/M 2.2 disk image on the [AltairZ80](https://schorn.ch/altair.html) website. 
 
