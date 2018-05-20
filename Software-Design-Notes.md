@@ -10,7 +10,7 @@
 - [spi.h](https://github.com/jblang/z80ctrl/blob/master/spi.h) contains the pin definitions for the SPI functions and macros for controlling the SPI chip selects. [spi.c](https://github.com/jblang/z80ctrl/blob/master/spi.c) contains a few simple functions for initializing the SPI bus and transferring data. These functions are used by higher-level functions specific to the IO expander and SD card.
 - [iox.h](https://github.com/jblang/z80ctrl/blob/master/iox.h) contains register definitions for the MCP23S17 I/O expander that were taken from its datasheet. [iox.c](https://github.com/jblang/z80ctrl/blob/master/iox.c) provides some simple utility functions to make reading and writing these registers a little easier.
 - [mmc_avr_spi.c](https://github.com/jblang/z80ctrl/blob/master/mmc_avr_spi.c) contains the low-level SPI interface with the SD card that is used by FatFS. This code comes from the FatFS example project.
-- [uart.c](https://github.com/jblang/z80ctrl/blob/master/uart.c) implements an interrupt-driven UART FIFO using ring buffers. The `uart_getc` and `uart_putc` insert and remove characters from RX and TX FIFOS.  These low-level functions are wrapped in a higher level "cooked" terminal mode implementation in `uart_getchar` and `uart_putchar`.  The UART is initialized to a particular baud rate using `uart_init`.
+- [uart.c](https://github.com/jblang/z80ctrl/blob/master/uart.c) implements an interrupt-driven buffered UART driver. The `uart_getc` and `uart_putc` insert and remove characters from RX and TX FIFOS.  These low-level functions are wrapped in a higher level "cooked" terminal mode implementation in `uart_getchar` and `uart_putchar`.  The UART is initialized to a particular baud rate using `uart_init`.
 
 # Filesystem
 
