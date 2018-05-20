@@ -2,7 +2,7 @@
 
 # Bus Interface
 
-The ATmega1284p doesn't have enough I/O to interface with all of the Z80's bus lines, so I used an I/O expander to provide two additional 8-bit I/O ports.  I have tried to optimize performance by connecting the most frequently-changed signals directly to the AVR, and connecting those less-frequently changed to the I/O expander.  The AVR has direct connections for the LSB of the address bus, the data bus, and the control lines which need to be sampled during the critical code path: IORQ, RD, WR, M1 and HALT.  
+The ATmega1284p doesn't have enough I/O to interface with all of the Z80's bus lines, so I used an I/O expander to provide two additional 8-bit I/O ports.  I have tried to optimize performance by connecting the most critical signals directly to the AVR, and the rest to the I/O expander.  The AVR has direct connections for the LSB of the address bus, the data bus, and the control lines which need to be sampled during the critical code path: IORQ, RD, WR, M1 and HALT.  
 
 The MSB of the address bus and the remaining control lines--MREQ, INT, NMI, RESET, BUSRQ, and BUSACK--are on the I/O expander. This arrangement allows the AVR to do faster DMA than would be possible if the entire address bus were on the I/O expander. MREQ only has to be lowered once per transfer, and with just the upper 8 bits of the address on the expander, the the slower SPI interface only has to change the MSB of the address bus once every 256 bytes of memory instead of for every byte. 
 
