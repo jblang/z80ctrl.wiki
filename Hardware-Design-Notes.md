@@ -8,6 +8,8 @@ The MSB of the address bus and the remaining control lines--MREQ, INT, NMI, RESE
 
 PB0 on the AVR is used as an output to flash an LED by the bootloader, so it cannot safely be connected to an output signal on the Z80. Therefore, is connected to the IOACK line on the 74HCT74, which can be safely used as an output during the boot process.
 
+Aside from the constraints above, pin assignments were chosen to ease routing of traces between the chips and the pins on the RC2014 bus.  
+
 # Clock Generation
 
 The AVR produces a 10MHz clock signal for the Z80 using hardware PWM. The PWM clock can be divided if desired to prevent time-sensitive software from running too quickly. When debugging, the clock is brought under software control of the clock so that the AVR can sample the bus for each clock cycle. Under software control, the clock can achieve a maximum frequency of about 4MHz but when tracing information is being logged, the attainable clock rate slows down to several hundred KHz.
