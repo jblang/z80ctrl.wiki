@@ -260,6 +260,12 @@ z80ctrl>dump 100
 Now we can reload the hello world program and show another hex dump of the program starting at address 100 and see the bytes that were loaded in. ASCII is shown to the right. You can see the "hello, world" string that the program displays.  Dots are used for non-printable characters.
 
 ```
+z80ctrl>loadhex hello.hex
+loading from hello.hex
+loaded 0x10 bytes to 0x0100
+loaded 0x10 bytes to 0x0110
+loaded 0x0D bytes to 0x0120
+loaded 0x002D bytes total
 z80ctrl>dump 100
 0100 01ff
 0100: 31 FF FF 21 1E 01 CD 0A 01 76 7E A7 C8 CD 13 01   1..!.....v~.....
