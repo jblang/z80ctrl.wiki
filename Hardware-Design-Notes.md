@@ -18,7 +18,7 @@ Because the AVR cannot respond to an I/O request quickly enough to satisfy the t
 
 However, care must be taken to avoid bus contention when switching the bus directions.  Therefore, after setting the data bus port to output in response to an IO read, the AVR asserts the BUSRQ line before releasing the WAIT line. The Z80 samples this before the next machine cycle begins and tristates the data bus to avoid any bus contention. The AVR releases the BUSREQ signal after it has switched its data port back to an input and it's safe for the Z80 to resume control of the bus.  I got this idea from the AVR/Z80 project by [just4fun](https://hackaday.io/project/19000-a-4-4ics-z80-homemade-computer-on-breadboard).
 
-Previously, was bringing the clock under software control to perform cycle-exact timing when handing the bus back after an I/O read. However, I discovered that this interfered with other peripherals on the bus that relied on having a stable clock frequency, such as a YM2149 sound card.
+Previously I was bringing the clock under software control to perform cycle-exact timing when handing the bus back after an I/O request. However, I discovered that this interfered with other peripherals on the bus that relied on having a stable clock frequency, such as a YM2149 sound card.
 
 To prevent the z80ctrl from adding wait states when other peripherals on the bus are being addressed, I have added an address decoder to allow the AVR to be assigned to none, all, or a selectable block of 64 I/O ports ($00-$3F, $40-$7F, $80-$BF and $C0-$FF). The flip flop will only trigger a wait state if the I/O address is within the selected range. I'm using half of a 74HC139 dual 2-to-4 decoder to do this.
 
