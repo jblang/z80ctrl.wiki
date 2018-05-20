@@ -40,7 +40,7 @@ watch   set watch points
 z80ctrl>
 ```
 
-Any command that requires options will display its usage if you try to run it without any options.
+Any command that requires options will display its usage if we try to run it without any options.
 
 ```
 z80ctrl>mount
@@ -257,7 +257,7 @@ z80ctrl>dump 100
 01F0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
 ```
 
-Now we can reload the hello world program and show another hex dump of the program starting at address 100 and see the bytes that were loaded in. ASCII is shown to the right. You can see the "hello, world" string that the program displays.  Dots are used for non-printable characters.
+Now we can reload the hello world program and show another hex dump of the program starting at address 100 and see the bytes that were loaded in. ASCII is shown to the right. The "hello, world" string that the program displays is visible.  Dots are used for non-printable characters.
 
 ```
 z80ctrl>loadhex hello.hex
@@ -286,7 +286,7 @@ z80ctrl>dump 100
 01F0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
 ```
 
-Now we can disassemble the program from memory. The disassembler output shows the hex address (4 digits), followed by the hex bytes of the instruction (2 digits per byte), then the ASCII representation of those bytes. Again dots are used for non-printable characters.  Starting at address `011e`, the program ends and the string data begins. The disassembler has no way of knowing this is not code, but the ASCII output helps you recognize that it's a string.
+Now we can disassemble the program from memory. The disassembler output shows the hex address (4 digits), followed by the hex bytes of the instruction (2 digits per byte), then the ASCII representation of those bytes. Again dots are used for non-printable characters.  Starting at address `011e`, the program ends and the string data begins. The disassembler doesn't know this is not code, but the ASCII output helps identify strings.
 
 ```
 z80ctrl>disasm 100 130
@@ -541,7 +541,7 @@ z80ctrl>s
         0110    INC HL
 ```
 
-You can see that only enough bus cycles were run to execute a single instruction. We can continue stepping through a few more instructions, one at a time.
+Only enough bus cycles were run to execute a single instruction. We can continue stepping through a few more instructions, one at a time.
 
 ```
 z80ctrl>s
