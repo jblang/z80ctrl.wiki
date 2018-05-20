@@ -14,4 +14,4 @@ z80ctrl is an AVR-based bootloader, debugger, and I/O device for a Z80 retrocomp
 
 I have made a [series of videos](https://www.youtube.com/watch?v=M8EIAxMpA-o&list=PLwP_dSEH4Oi_jAljWQ1H-TBiBL34LqYYm) demonstrating the design and features of the system.
 
-Have a look at the topics on the right, especially the [Board Assembly Guide] and [Monitor User Guide].
+Have a look at the topics on the right, especially the [Board Assembly Guide](https://github.com/jblang/z80ctrl/wiki/Board-Assembly-Instructions) and [Monitor User Guide].
