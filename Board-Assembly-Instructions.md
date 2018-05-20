@@ -21,7 +21,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 
 # Assembly Tips
 
-- All KiCad the design files are located in the [hardware](https://github.com/jblang/z80ctrl/tree/master/hardware) subdirectory. 
+- All KiCad design files are located in the [hardware](https://github.com/jblang/z80ctrl/tree/master/hardware) subdirectory. 
 - Refer to the [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV2.csv) and the [schematic](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl.pdf) to match parts to their labels on the PCB.
 - If you are building a REV1 board, refer to the [hardware issues](https://github.com/jblang/z80ctrl/wiki/Known-Hardware-Issues) page for a list of known problems and their fixes.
 - If you are building a REV2 board, these problems should be corrected.  If any new problems are found, they will be added to the hardware issues page.
