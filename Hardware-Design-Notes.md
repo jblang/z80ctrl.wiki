@@ -10,21 +10,21 @@ PB0 on the AVR is used as an output to flash an LED by the bootloader, so it can
 
 # Clock Generation
 
-The AVR produces a 10MHz clock signal for the Z80 using hardware PWM. The PWM clock can be divided if desired to prevent time-sensitive software from running too quickly. When debugging, the clock is brought under software control of the clock so that the AVR can sample the bus for each clock cycle. Under software control, the clock can achieve a maximum frequency of about 4MHz but when tracing information is being logged, the attainable clock rate slows down to several hundred KHz.
+The AVR produces a 10MHz clock signal for the Z80 using hardware PWM. The PWM clock can be divided if desired to prevent time-sensitive software from running too quickly. When debugging, the clock is brought under software control so that the AVR can sample the bus for each clock cycle. Under software control, the clock can achieve a maximum frequency of about 4MHz but when tracing information is being logged, the attainable clock rate slows down to several hundred KHz.
 
 # IORQ Handling
 
-Because the AVR cannot respond to an I/O request quickly enough to satisfy the timing demands of the Z80, the IORQ line also sets a flip-flop that asserts the WAIT line on the Z80 to add wait states until the AVR can respond.  The AVR polls the IORQ line in a tight loop and services the request when IORQ goes low. When the AVR has finished servicing the I/O request, it brings the reset line on the flip-flop low to deassert the WAIT line on the Z80.  
+Because the AVR cannot respond to an I/O request quickly enough to satisfy the timing demands of the Z80, the IORQ line also sets a flip-flop that automatically asserts the WAIT line on the Z80 to add wait states until the AVR can respond.  The AVR polls the IORQ line in a tight loop and services the request when IORQ goes low. When the AVR has finished servicing the I/O request, it brings the reset line on the flip-flop low to deassert the WAIT line on the Z80.  
 
 However, care must be taken to avoid bus contention when switching the bus directions.  Therefore, after setting the data bus port to output in response to an IO read, the AVR asserts the BUSRQ line before releasing the WAIT line. The Z80 samples this before the next machine cycle begins and tristates the data bus to avoid any bus contention. The AVR releases the BUSREQ signal after it has switched its data port back to an input and it's safe for the Z80 to resume control of the bus.  I got this idea from the AVR/Z80 project by [just4fun](https://hackaday.io/project/19000-a-4-4ics-z80-homemade-computer-on-breadboard).
 
-Previously, was bringing the clock under software control to perform cycle-exact timing when handing the bus back after an I/O read. However, I discovered that this interfered with other peripherals on the bus, such as a YM2149 sound card, that relied on having a stable clock frequency.
+Previously, was bringing the clock under software control to perform cycle-exact timing when handing the bus back after an I/O read. However, I discovered that this interfered with other peripherals on the bus that relied on having a stable clock frequency, such as a YM2149 sound card.
 
 To prevent the z80ctrl from adding wait states when other peripherals on the bus are being addressed, I have added an address decoder to allow the AVR to be assigned to none, all, or a selectable block of 64 I/O ports ($00-$3F, $40-$7F, $80-$BF and $C0-$FF). The flip flop will only trigger a wait state if the I/O address is within the selected range. I'm using half of a 74HC139 dual 2-to-4 decoder to do this.
 
 # Halting
 
-The HALT input on the AVR is connected to the Z80 through a diode so that it can also be grounded using a push button without shorting the halt pin on the Z80.  Thus, it is possible to return to the AVR-based monitor system automatically when the Z80 executes a halt instruction, or manually by pressing the halt button.  The HALT pin on the AVR has the internal pullup resistor enabled so that the halt signal is high (inactive) when neither the HALT signal is asserted by the Z80 nor the button is pressed.
+The HALT input on the AVR is connected to the Z80 through a diode so that it can also be grounded using a push button without shorting the halt pin on the Z80.  Thus, it is possible to return to the AVR-based monitor system automatically when the Z80 executes a halt instruction, or manually by pressing the halt button.  The HALT pin on the AVR has the internal pullup resistor enabled so that the halt signal is high (inactive) when neither the HALT signal is asserted by the Z80 nor the button is pressed. When the HALT signal is detected, the AVR stops the Z80's clock and returns control to its own command-line interface.
 
 # SPI Bus
 
