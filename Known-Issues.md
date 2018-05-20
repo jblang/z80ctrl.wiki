@@ -4,7 +4,9 @@
 - The position of SPIA0 and SPIA1 on the 74HCT139N are swapped.  This has been fixed in software by swapping the definitions for SD_SEL and AUX1_SEL in defines.h.  The originally intended addresses will be used if `CORRECT_SPIADDR` is defined; otherwise the addresses will be swapped so they match those on the REV1 board.
 - The DTR trace near the edge of the board runs too close to the Serial 1 pads. On some boards, the solder mask near the ground pin does not cover the DTR trace, so a solder bridge can short them together. This can prevent the AVR from automatically resetting when programmed by avrdude and can damage the serial to USB adapter.  This issue occurred on two of the three OSH Park-manufactured boards that I received. Other boards built by Seeed Studio using the same design files did not exhibit this problem.  The problem can be fixed by cutting the Serial 1 DTR trace on either side of the GND pad and soldering a bodge wire from the DTR pad of the Serial 1 connector to the DTR pad of C7.
 
-These defects have been corrected in the updated KiCad design files as of May 2018, but the new design is untested. If you have either positive or negative experiences using the new design files, please let me know.  The original design is available under the REV1 tag and all known defects can be worked around using the techniques described above.
+# REV2 Board
+
+The known defects in the REV1 board have been corrected in the updated KiCad design files as of May 2018, but the new design is untested. If you have either positive or negative experiences using the new design files, please let me know.  The original design is available under the REV1 tag and all known defects can be worked around using the techniques described above.
 
 # All Boards
 
