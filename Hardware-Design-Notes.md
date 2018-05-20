@@ -6,7 +6,7 @@ The ATmega1284p doesn't have enough I/O to interface with all of the Z80's bus l
 
 The MSB of the address bus and the remaining control lines--INT, NMI, RESET, BUSRQ, and BUSACK--are on the I/O expander. This arrangement allows the AVR to do faster DMA than would be possible if the entire address bus were on the I/O expander. With just the upper 8 bits of the address on the expander, the AVR only has to use the slower SPI interface to change the MSB of the address bus once every 256 bytes of memory instead of for every byte. 
 
-PB0 on the AVR is used as an output to flash an LED by the bootloader, so it cannot safely be connected to an output signal on the Z80. Therefore, is connected to the IOACK line on the 74HCT74, so it can be safely used as an output during the boot process.
+PB0 on the AVR is used as an output to flash an LED by the bootloader, so it cannot safely be connected to an output signal on the Z80. Therefore, is connected to the IOACK line on the 74HCT74, which can be safely used as an output during the boot process.
 
 # Clock Generation
 
