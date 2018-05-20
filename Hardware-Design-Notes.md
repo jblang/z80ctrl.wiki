@@ -1,6 +1,6 @@
 [Several](http://benryves.com/journal/3662496) [other](https://hackaday.io/project/7354-zaviour-board-avrz80-hybrid) [people](https://www.apress.com/us/book/9781484214268) [had](https://hackaday.io/project/19000-a-4-4ics-z80-homemade-computer-on-breadboard) the idea to combine an AVR with a Z80 before me, but none of these projects provided all the capabilities that I wanted, and some of them had not shared any code. I have taken inspiration from these projects but I designed this specific circuit and software implementation myself. The design choices I've made are explained below.
 
-# Bus Interface
+# Z80 Bus Interface
 
 The ATmega1284p doesn't have enough I/O to interface with all of the Z80's bus lines, so I used an SPI I/O expander to provide two additional 8-bit I/O ports. Because of the SPI interface, the signals on the I/O expander are an order of magnitude slower than those directly on the AVR. I have tried to optimize performance by connecting the most critical signals directly to the AVR, and the rest to the I/O expander.  The AVR has direct connections for the LSB of the address bus, the data bus, and the control lines which need to be sampled during the tight loop that handles I/O requests: IORQ, RD, WR, M1 and HALT.  
 
