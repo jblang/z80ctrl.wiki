@@ -13,7 +13,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 
 - You can order PCBs directly on [OSH Park](https://oshpark.com/shared_projects/Bn3c0pEt). 
 - If you want to manufacture them elsewhere, you will need to generate Gerber files from the KiCad project.
-- A [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV2.csv) CSV is available in the repo.  Note that these part numbers are furnished as a convenience and are not necessarily the only parts that will work.
+- A [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV2.csv) CSV is available in the repo.  Note that these part numbers are furnished as a convenience and other parts with similar values will usually work.
 - The CSV can be uploaded to [Digi-Key](https://www.digikey.com/) or [Mouser](https://www.mouser.com/) to add the items directly to your cart. 
 - The [SD Breakout](https://www.pololu.com/product/2587) board must be ordered directly from Pololu. 
 - [Tayda Electronics](https://www.taydaelectronics.com/) is a cheap source for commodity components (resistors, capacitors, header pins, etc.), but they do not carry the chips used by the RC2014.  Tayda part numbers are also listed in the BOM.
