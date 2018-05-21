@@ -1,8 +1,7 @@
 # Bus Control
 
 - [bus.h](https://github.com/jblang/z80ctrl/blob/master/bus.h) provides macros to set the address and data bus and read or toggle the various control lines. This abstracts control of these signals away from the specific hardware implementation. It should be possible to port z80ctrl to another microcontroller simply by modifying the macros here (for example ATmega2560 without an IO expander).
-- [bus.c](https://github.com/jblang/z80ctrl/blob/master/bus.c) builds on top of these macros to provide functions to intialize the bus, control the clock, and enter and exit bus-master mode.
-- [memory.c](https://github.com/jblang/z80ctrl/blob/master/memory.c) contains functions to read and write to the external SRAM that is shared with the Z80.  For now, it also contains several higher-level memory related functions such as memory hex dump that probably belong elsewhere.
+- [bus.c](https://github.com/jblang/z80ctrl/blob/master/bus.c) builds on top of these macros to provide functions to intialize the bus, control the clock, enter and exit bus-master mode, and direct memory access.
 - [z80.c](https://github.com/jblang/z80ctrl/blob/master/z80.c) contains the Z80 real-time debugger and the run loop for the Z80 that handles IO requests.
 
 # Peripherals
