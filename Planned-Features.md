@@ -1,9 +1,7 @@
 Here are some items on my TODO list, just in the order they occurred to me, not necessarily the order I'll work on them:
 
-- Monitor command to control Z80 clock rate.
 - Monitor command to load and save binary files to and from memory.
-- autoexec.bat file to be run by monitor at startup.
-- Disk convenience commands for the monitor (erase files, create blank disk images, change directory, etc.)
+- Disk convenience commands for the monitor (erase files, change directory, etc.)
 - Implement DMA for disk emulation so that the AVR will copy an entire sector of data to memory at a time instead of one byte at a time. This should speed up the disk performance dramatically.  It will also require a custom CP/M BIOS so it will be a considerable effort.  
 - Implement pass-through timer interrupts for the Z80. This will allow more accurate timing e.g., for playing music on Ed Brindley's sound board.  Due to the INT pin being on the IO expander, the minimum timing resolution will be limited, but sub-millisecond resolution should be doable. Microsecond resolution is probably not.
 - Possibly implement PS/2 keyboard interface on Serial 2 header (mutually exclusive with second serial port, configured via compile-time configuration).
