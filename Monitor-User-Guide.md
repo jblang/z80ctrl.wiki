@@ -21,8 +21,8 @@ boot    boot from specified disk image
 bus     display low-level bus status
 break   set breakpoints
 c       shorthand to continue debugging
-clkdiv  clear screen
-cls     set Z80 clock divider
+clkdiv  set Z80 clock divider
+cls     clear screen
 debug   debug code at address
 dir     shows directory listing
 disasm  disassembles memory location
