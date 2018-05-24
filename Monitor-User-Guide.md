@@ -87,16 +87,18 @@ This program has a halt instruction at the end, which stops the Z80 processor an
 
 # Booting CP/M
 
-z80ctrl is compatible with unmodified CP/M disk images from the SIMH project and the Altair Clone project.  Disks are mounted by giving a drive number followed by the file to mount on that drive.  z80ctrl supports up to 26 drives (0-25), which correspond to drive letters A-Z in CP/M.  However, depending on the CP/M BIOS, it may not support more than several drives. 
+z80ctrl is compatible with unmodified CP/M disk images from the SIMH project and the Altair Clone project.  Disks are mounted by giving a drive number followed by the file to mount on that drive.  z80ctrl supports up to 26 drives (0-25), which correspond to drive letters A-Z in CP/M.  However, depending on the CP/M BIOS, it may not support more than several drives. The SIMH BIOS only supports A-H for traditional floppies and uses DMA transfers for drives I-P. Currently, DMA support is experimental, so use drives A-H for reliable operation.
 
-The disk image mounted in drive A: (0) can be booted from.  There are two bootloaders: one for SIMH disk images (`sboot`), and one for DBL disk images used by the Altair Clone project (`dboot`).  Disk images must be booted using the appropriate bootloader.
+The disk image mounted in drive A: (0) can be booted from using the `boot` command.  You can optionally pass a filename to the `boot` command as a short cut to automatically mount the disk image on drive 0 and boot it.
+
+Note that different CP/M BIOSes may not be compatible with each other.  Disk images formatted using one version of CP/M may not be readable with a different BIOS, so be sure you boot from a disk that supports the format of any other mounted disk images.
 
 We will mount a CP/M 2.2 disk image from the SIMH project on A: and a secondary disk with some games on drive B:, then boot CP/M.
 
 ```
 z80ctrl>mount 0 simh/cpm2.dsk
 z80ctrl>mount 1 simh/games.dsk
-z80ctrl>sboot
+z80ctrl>boot
 
 64K CP/M Version 2.2 (SIMH ALTAIR 8800, BIOS V1.27, 2 HD, 02-May-2009)
 
@@ -184,52 +186,7 @@ B>c:
 Bdos Err On C: Bad Sector
 ```
 
-We can halt CP/M using the halt button on the z80ctrl board.  The `z80ctrl>` prompt is displayed again.  Now, we will mount and run some disks using the Altair Disk Boot Loader format.
-
-```
-z80ctrl>mount 0 dbl/cpm2b63k.dsk
-z80ctrl>mount 1 dbl/zork.dsk
-z80ctrl>dboot
-
-
-63K CP/M 2.2b v2.0
-For Altair 8" Floppy
-
-A>dir
-A: L80      COM : LADDER   COM : ED       COM : ASM      COM
-A: DUMP     COM : XSUB     COM : PCGET    COM : LS       COM
-A: SUBMIT   COM : LOAD     COM : SURVEY   COM : VIEW     COM
-A: LADDER   DAT : LUNAR    BAS : M80      COM : MAC      COM
-A: MBASIC   COM : PIP      COM : STAT     COM : DDT      COM
-A: IOBYTE   TXT : NSWP     COM : SYSGEN   COM : AFORMAT  COM
-A: MOVCPM8  COM : OTHELLO  COM : STARTRK  BAS : TICTAK   BAS
-A: WM       COM : WM       HLP : CRC      COM : PCPUT    COM
-A: ACOPY    COM : STARINS  BAS : DOWNLOAD COM
-A>b:
-B>dir
-B: ZORK1    COM : ZORK1    DAT : ZORK2    DAT : ZORK3    DAT
-B: ZORK2    COM : ZORK3    COM
-B>zork1
-ZORK I: The Great Underground Empire
-Copyright (c) 1981, 1982, 1983 Infocom, Inc. All rights
-reserved.
-ZORK is a registered trademark of Infocom, Inc.
-Revision 88 / Serial number 840726
-
-West of House
-You are standing in an open field west of a white house, with
-a boarded front door.
-There is a small mailbox here.
-
->
-```
-
-If we try to boot a disk image with the wrong boot loader, it will hang.  We can get back to the `z80ctrl>` prompt by pressing the halt button on the board.
-
-```
-z80ctrl>mount 0 dbl/cpm2b63k.dsk
-z80ctrl>sboot
-```
+We can halt CP/M using the halt button on the z80ctrl board.  The `z80ctrl>` prompt is displayed again.  
 
 # Example Debugging Session
 
