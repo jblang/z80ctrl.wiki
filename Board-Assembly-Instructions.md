@@ -57,5 +57,6 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 # Installing Software
 
 - Format an SD card as FAT32. Copy the [hello.hex](https://raw.githubusercontent.com/jblang/z80ctrl/master/hello.hex) file to it.  Put the card in your z80ctrl board and reset it.  Type `dir` to confirm that it can read the card.  If so, run `loadhex hello.hex` and then `run 100`.  If everything is working correctly, `hello, world` will be printed out.
-- Look at the list of [Compatible Z80 Software](https://github.com/jblang/z80ctrl/wiki/Compatible-Z80-Software). I recommend downloading [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) from Peter Schorn's [website](https://schorn.ch/altair_4.php).  Copy cpm2.dsk to your SD card. Run `mount 0 cpm2.dsk` to mount the drive and `sboot` to boot it. You should get an `A>`. 
+- Refer to the [user's guide](https://github.com/jblang/z80ctrl/wiki/Monitor-User-Guide) for an in-depth tutorial on the z80ctrl monitor interface.
+- Look at the list of [Compatible Z80 Software](https://github.com/jblang/z80ctrl/wiki/Compatible-Z80-Software). To start with, I recommend downloading [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) from Peter Schorn's [website](https://schorn.ch/altair_4.php).  Copy cpm2.dsk to your SD card and run `boot cpm2.dsk` to boot it. You should get an `A>`.
 - Now download more software and have fun!
