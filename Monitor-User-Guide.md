@@ -15,12 +15,14 @@ We can type `help` to get a list of available commands.  Each command is shown f
 ```
 z80ctrl>help
 available commands:
-altmon  run altmon 8080 monitor
+attach  attach virtual uart to physical uart
+baud    configure UART baud rate
+boot    boot from specified disk image
 bus     display low-level bus status
 break   set breakpoints
 c       shorthand to continue debugging
-cls     clear screen
-dboot   boot disk using Altair disk bootloader
+clkdiv  clear screen
+cls     set Z80 clock divider
 debug   debug code at address
 dir     shows directory listing
 disasm  disassembles memory location
@@ -29,12 +31,13 @@ fill    fill memory with byte
 help    list available commands
 loadhex load intel hex file to memory
 mount   mount a disk image
+poke    poke values into memory
 run     execute code at address
 reset   reset the processor, with optional vector
 savehex save intel hex file from memory
-sboot   boot disk using SIMH bootloader
 s       shorthand for step
 step    step processor N cycles
+submit  submit a batch file to be executed
 unmount unmount a disk image
 watch   set watch points
 z80ctrl>
