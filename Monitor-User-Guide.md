@@ -29,11 +29,13 @@ disasm  disassembles memory location
 dump    dump memory in hex and ascii
 fill    fill memory with byte
 help    list available commands
+loadbin load binary file to memory
 loadhex load intel hex file to memory
 mount   mount a disk image
 poke    poke values into memory
 run     execute code at address
 reset   reset the processor, with optional vector
+savebin save binary file from memory
 savehex save intel hex file from memory
 s       shorthand for step
 step    step processor N cycles
