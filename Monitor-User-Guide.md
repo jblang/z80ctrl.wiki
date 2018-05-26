@@ -75,10 +75,7 @@ z80ctrl supports loading and saving memory to and from Intel hex files.  The loa
 ```
 z80ctrl>loadhex hello.hex
 loading from hello.hex
-loaded 0x10 bytes to 0x0100
-loaded 0x10 bytes to 0x0110
-loaded 0x0D bytes to 0x0120
-loaded 0x002D bytes total
+loaded 45 bytes total from 0100-012c
 ```
 
 Once the program is loaded, it can be run.
