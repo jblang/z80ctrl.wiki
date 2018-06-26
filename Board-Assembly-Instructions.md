@@ -49,13 +49,14 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
   - You will also need a version of GNU make ([windows version here](http://gnuwin32.sourceforge.net/packages/make.htm)). 
   - All the programs must be in your path before you run make.
   - On Linux (or [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)), you can also install gcc-avr, avr-libc, avrdude, and make packages.
-- Connect the SERIAL1 header to a USB serial adapter and check which COM port it shows up as.  Edit the Makefile to change the port used by avrdude to match.  Run `make install` in the repo directory.
-- If all goes well, your z80ctrl board should now be functional. Connect a terminal to the correct COM port at 115200, and you should be greeted with a `z80ctrl` prompt.
 - You will need to edit the `Makefile` and uncomment and change the configuration options:
   - At a minimum, you must set `BOARD_REV` to match your hardware revision.
+  - Set the `PORT` variable to match the COM port that your USB-to-Serial adapter uses. Be aware that the COM port may change if you plug the adapter into a different USB port.
   - If you want RAM paging support, set `PAGE_BASE` to the base address of your RAM/ROM board's paging register.  This requires REV3 hardware.
   - If you want support for writing SST flash ROMs, uncomment `SST_FLASH=1`. This requires paging support and REV3 hardware.
-  - If you want support for the TMS9918A chip included, set `TMS_BASE` to the base address of your chip.
+  - If you want support for the TMS9918A chip, set `TMS_BASE` to the base address of your chip.
+- Connect the SERIAL1 header to a USB serial adapter, making sure that the GND wire is **on top**.  Run `make install` in the repo directory.
+- If all goes well, your z80ctrl board should now be functional. Connect a terminal to the correct COM port at 115200, and you should be greeted with a `z80ctrl` prompt.
 - If you have problems, double check your hardware. Are there cold joints or bridges? Are you running into something on the list of known issues?  Also, double-check that you have programmed the correct fuse bits (see above).
 
 # Installing Software
