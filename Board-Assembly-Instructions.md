@@ -22,8 +22,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 # Assembly Tips
 
 - Refer to the [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV2.csv) and the [schematic](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl.pdf) to match parts to their labels on the PCB.
-- If you are building a REV1 board, refer to the [hardware issues](https://github.com/jblang/z80ctrl/wiki/Known-Issues) page for a list of known problems and their fixes.
-- If you are building a REV2 board, these problems should be corrected.  If any new problems are found, they will be added to the hardware issues page.
+- Check the [hardware issues](https://github.com/jblang/z80ctrl/wiki/Known-Issues) page for a list of known problems and their fixes.
 - Read through the [z80ctrl board trials and tribulations](https://groups.google.com/forum/#!topic/rc2014-z80/yc8g_ugiseo) thread to see what problems others have encountered, and if you don't see an answer to your problem, feel free to ask.
 - Watch this [YouTube video](https://www.youtube.com/watch?v=_iZxZO_yfaE) for a tour of the PCB.
 - Refer to the photo below:
@@ -52,6 +51,11 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
   - On Linux (or [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)), you can also install gcc-avr, avr-libc, avrdude, and make packages.
 - Connect the SERIAL1 header to a USB serial adapter and check which COM port it shows up as.  Edit the Makefile to change the port used by avrdude to match.  Run `make install` in the repo directory.
 - If all goes well, your z80ctrl board should now be functional. Connect a terminal to the correct COM port at 115200, and you should be greeted with a `z80ctrl` prompt.
+- You will need to edit the `Makefile` and uncomment and change the configuration options:
+  - At a minimum, you must set `BOARD_REV` to match your hardware revision.
+  - If you want RAM paging support, set `PAGE_BASE` to the base address of your RAM/ROM board's paging register.  This requires REV3 hardware.
+  - If you want support for writing SST flash ROMs, uncomment `SST_FLASH=1`. This requires paging support and REV3 hardware.
+  - If you want support for the TMS9918A chip included, set `TMS_BASE` to the base address of your chip.
 - If you have problems, double check your hardware. Are there cold joints or bridges? Are you running into something on the list of known issues?  Also, double-check that you have programmed the correct fuse bits (see above).
 
 # Installing Software
