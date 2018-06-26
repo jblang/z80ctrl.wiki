@@ -52,9 +52,9 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 - You will need to edit the `Makefile` and uncomment and change the configuration options:
   - At a minimum, you must set `BOARD_REV` to match your hardware revision.
   - Set the `PORT` variable to match the COM port that your USB-to-Serial adapter uses. Be aware that the COM port may change if you plug the adapter into a different USB port.
-  - If you want RAM paging support, set `PAGE_BASE` to the base address of your RAM/ROM board's paging register.  This requires REV3 hardware.
+  - If you want RAM paging support, set `PAGE_BASE` to the base address of your [RAM/ROM board](https://rc2014.co.uk/modules/512k-rom-512k-ram-module/)'s paging register.  This requires REV3 hardware.
   - If you want support for writing SST flash ROMs, uncomment `SST_FLASH=1`. This requires paging support and REV3 hardware.
-  - If you want support for the TMS9918A chip, set `TMS_BASE` to the base address of your chip.
+  - If you want support for the TMS9918A chip, set `TMS_BASE` to the base address of your chip.  This requires z80ctrl REV3 and a [rc9918](https://github.com/jblang/rc9918) board.
 - Connect the SERIAL1 header to a USB serial adapter, making sure that the GND wire is **on top**.  Run `make install` in the repo directory.
 - If all goes well, your z80ctrl board should now be functional. Connect a terminal to the correct COM port at 115200, and you should be greeted with a `z80ctrl` prompt.
 - If you have problems, double check your hardware. Are there cold joints or bridges? Are you running into something on the list of known issues?  Also, double-check that you have programmed the correct fuse bits (see above).
