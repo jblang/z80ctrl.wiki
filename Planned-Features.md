@@ -5,6 +5,6 @@ Here are some items on my TODO list, just in the order they occurred to me, not 
 - Possibly implement PS/2 keyboard interface on Serial 2 header (mutually exclusive with second serial port, configured via compile-time configuration).
 - Add other SPI peripherals and implement I/O port interfaces to them for the Z80. Examples: real-time clock, GPIO, 7-segment display, LCD display, etc.
 - Possibly emulate other disk formats or peripherals.
-- Investigate paging support for RomWBW and/or CP/M 3.
+- Add support for more disk formats to the disk emulation.
 
  I would welcome suggestions for additional features (although I don't promise I will implement them myself). Please feel free to submit issues on GitHub. I would also be thrilled with pull requests, but if you're interested in working on anything, let's coordinate so we don't duplicate efforts.
