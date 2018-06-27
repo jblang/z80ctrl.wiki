@@ -15,7 +15,8 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 - If you want to manufacture them elsewhere, the [Gerbers](https://cdn.hackaday.io/files/1583386774332992/z80ctrl_rev3_gerber.zip) are available on Hackaday. 
 - A [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV2.csv) CSV is available in the repo.  Note that these part numbers are furnished as a convenience and other parts with similar values will usually work.
 - The CSV can be uploaded to [Digi-Key](https://www.digikey.com/) or [Mouser](https://www.mouser.com/) to add the items directly to your cart. 
-- The [SD Breakout](https://www.pololu.com/product/2587) board must be ordered directly from Pololu. 
+- The [SD Breakout](https://www.pololu.com/product/2587) board used on REV1 and REV2 must be ordered directly from Pololu. 
+- REV3 still supports the Pololu breakout but also includes a header for the [Adafruit SD Breakout](https://www.adafruit.com/product/254), which is also available from [Mouser](https://www.mouser.com/ProductDetail/Adafruit/254?qs=sGAEpiMZZMsMyYRRhGMFNu9gxkKdu10TYKPWLeYCwDQ%3d) and [Digi-Key](https://www.digikey.com/product-detail/en/adafruit-industries-llc/254/1528-1462-ND/5761230). Note: I have not personally tested this yet.
 - [Tayda Electronics](https://www.taydaelectronics.com/) is a cheap source for commodity components (resistors, capacitors, header pins, etc.), but they do not carry the chips used by the RC2014.  Tayda part numbers are also listed in the BOM.
 - For headers, I recommend buying 40-pin header and breaking it apart as needed. This is less expensive than buying individual pieces with the correct amount of pins for each connector.
 
