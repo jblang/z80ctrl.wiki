@@ -16,6 +16,7 @@ We can type `help` to get a list of available commands.  Each command is shown f
 z80ctrl>help
 available commands:
 attach  attach virtual uart to physical uart
+base    set the base memory address
 baud    configure UART baud rate
 boot    boot from specified disk image
 bus     display low-level bus status
@@ -26,12 +27,17 @@ cls     clear screen
 debug   debug code at address
 dir     shows directory listing
 disasm  disassembles memory location
+do      exeucte a batch file
 dump    dump memory in hex and ascii
+erase   erase flash ROM
 fill    fill memory with byte
+flash   flash file to ROM
 help    list available commands
+in      read a value from a port
 loadbin load binary file to memory
 loadhex load intel hex file to memory
 mount   mount a disk image
+out     write a value to a port
 poke    poke values into memory
 run     execute code at address
 reset   reset the processor, with optional vector
@@ -39,7 +45,9 @@ savebin save binary file from memory
 savehex save intel hex file from memory
 s       shorthand for step
 step    step processor N cycles
-submit  submit a batch file to be executed
+tmsdump dump tms memory in hex and ascii
+tmsfill fill tms memory with byte
+tmslbin load binary file to tms memory
 unmount unmount a disk image
 watch   set watch points
 z80ctrl>
