@@ -44,7 +44,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
   - BOD: "2.7v"
   - Port: (the correct port for your ISP)
   - Programmer: (the type of ISP you are using)
-- If you insist on programming it some other way, make sure you use the [optiboot_flash_atmega1284p_UART0_115200_20000000L.hex](https://raw.githubusercontent.com/MCUdude/MightyCore/master/avr/bootloaders/optiboot_flash/atmega1284p/optiboot_flash_atmega1284p_UART0_115200_20000000L.hex) bootloader file, and that your fuses are set to 0xf7 (low), 0xd6(high), 0xfd (extended). You can use [this page](http://www.engbedded.com/fusecalc/) to see the individual options these fuses correspond to.
+- If you insist on programming it some other way, make sure you use the [optiboot_flash_atmega1284p_UART0_115200_20000000L.hex](https://raw.githubusercontent.com/MCUdude/MightyCore/master/avr/bootloaders/optiboot_flash/atmega1284p/optiboot_flash_atmega1284p_UART0_115200_20000000L.hex) bootloader file, and that your fuses are set to 0xf7 (low), 0xd6 (high), 0xfd (extended). For programmers that specify fuse bits individually, fuses named CKSEL3, SPIEN, EESAVE, BOOTRST, and BODLEVEL1 bits should be programmed. All others should be unprogrammed.
 - You will need to use the command-line AVR tools to build the firmware. It does not build from within the Arduino IDE.
   - You will find avr-gcc and avrdude in the `hardware/tools/avr/bin` subdirectory of your Arduino installation. 
   - You will also need a version of GNU make ([windows version here](http://gnuwin32.sourceforge.net/packages/make.htm)). 
