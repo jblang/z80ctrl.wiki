@@ -72,11 +72,11 @@ A `date` monitor command is provided to check or set the date on the RTC.
 
 To enable access to the I/O expander board from the Z80, you will need to uncomment IOX_BASE in the Makefile.  The board is exposed to the Z80 on 3 consecutive ports starting from IOX_BASE:
 
-- Writing to port 0 selects device you want to control.  The RTC is always device 0.  The device number of the GPIO chips correspond to the address configured on the jumpers next to the chip. If you select a non-existent device, writing to the other registers will have no effect.
-- Writing to port 1 selects the active register on the selected device. 
-  - The registers for the RTC are fully documented in the DS1306+ datasheet. You can also find a concise list in rtc.h.
-  - The registers for the GPIO ports are fully documented in the MCP23S17 datasheet.  You can also look in the iox.h file for a concise list of addresses. You will want to use the register addresses for bank 0 unless you change the bank configuration (read about this in the datasheet).
-- Reading or writing port 2 returns or sets the value of the selected register on the selected chip. Refer to the appropriate datasheet for the meaning of the values written to the registers.
+- Writing to IOX_BASE+0 selects device you want to control.  The RTC is always device 0.  The device number of the GPIO chips correspond to the address configured on the jumpers next to the chip. If you select a non-existent device, writing to the other registers will have no effect.
+- Writing to IOX_BASE+1 selects the active register on the selected device. 
+  - The registers for the RTC are fully documented in the [DS1306+ datasheet](https://datasheets.maximintegrated.com/en/ds/DS1306.pdf). You can also find a concise list in [rtc.h](https://github.com/jblang/z80ctrl/blob/master/rtc.h#L36).
+  - The registers for the GPIO ports are fully documented in the [MCP23S17 datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/20001952C.pdf).  Look in [iox.h](https://github.com/jblang/z80ctrl/blob/master/iox.h#L32) for a concise list of addresses. You will want to use the register addresses for bank 0 unless you change the bank configuration (read about this in the datasheet).
+- Reading or writing IOX_BASE+2 returns or sets the value of the selected register on the selected chip. Refer to the appropriate datasheet for the meaning of the values written to the registers.
 
 [Example programs](https://github.com/jblang/z80ctrl/tree/master/examples) are provided.
 
