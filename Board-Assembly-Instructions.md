@@ -47,7 +47,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
   - Programmer: (the type of ISP you are using)
 - If you program it some other way, make sure you use the [optiboot_flash_atmega1284p_UART0_115200_20000000L.hex](https://raw.githubusercontent.com/MCUdude/MightyCore/master/avr/bootloaders/optiboot_flash/atmega1284p/optiboot_flash_atmega1284p_UART0_115200_20000000L.hex) bootloader file, and that your fuses are set to 0xf7 (low), 0xd6 (high), 0xfd (extended). For programmers that specify fuse bits individually, fuses named CKSEL3, SPIEN, EESAVE, BOOTRST, and BODLEVEL1 bits should be programmed. All others should be unprogrammed.
 
-## Obtaining the AVR Toolchain
+# Obtaining the AVR Toolchain
 
 You will need to obtain the command-line AVR toolchain to build the firmware:
 
@@ -55,7 +55,7 @@ You will need to obtain the command-line AVR toolchain to build the firmware:
 - **Linux** (or [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)): Install gcc-avr, avr-libc, avrdude, and make packages from your package manager.
 - **Mac OS X**: Use the [homebrew-avr](https://github.com/osx-cross/homebrew-avr) formulae to install via [Homebrew](https://brew.sh/).  Also install the avrdude package.
 
-## Building z80ctrl Firmware
+# Building z80ctrl Firmware
 
 - Clone the repo using `git clone https://github.com/jblang/z80ctrl/` or download a zip of [master](https://github.com/jblang/z80ctrl/archive/master.zip).
 - You will need to edit the `Makefile` and uncomment and change the configuration options:
