@@ -10,13 +10,13 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 - The clock, serial, rom, and CF boards are not required, but you may also want to order these if you also plan to run the RC2014 without the z80ctrl board.  A [complete kit](https://www.tindie.com/products/Semachthemonkey/rc2014-pro-homebrew-z80-computer-kit/) is available.
 
 # Obtaining Parts
-
+- [Kits](https://www.tindie.com/products/mfkamprath/z80ctrl-card-kit-for-rc2014/) are available on Tindie
 - You can order PCBs directly on [OSH Park](https://oshpark.com/projects/9QTa9yfi). 
 - If you want to manufacture them elsewhere, the [Gerbers](https://cdn.hackaday.io/files/1583386774332992/z80ctrl_rev3_gerber.zip) are available on Hackaday. 
-- A [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV2.csv) CSV is available in the repo.  Note that these part numbers are furnished as a convenience and other parts with similar values will usually work.
+- A [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV4.csv) CSV is available in the repo.  Note that these part numbers are furnished as a convenience and other parts with similar values will usually work.
 - The CSV can be uploaded to [Digi-Key](https://www.digikey.com/) or [Mouser](https://www.mouser.com/) to add the items directly to your cart. 
 - The [SD Breakout](https://www.pololu.com/product/2587) board used on REV1 and REV2 must be ordered directly from Pololu. 
- REV3 still supports the Pololu breakout but also includes a header for the [Adafruit SD Breakout](https://www.adafruit.com/product/254), which is also available from [Mouser](https://www.mouser.com/ProductDetail/Adafruit/254?qs=sGAEpiMZZMsMyYRRhGMFNu9gxkKdu10TYKPWLeYCwDQ%3d) and [Digi-Key](https://www.digikey.com/product-detail/en/adafruit-industries-llc/254/1528-1462-ND/5761230). Note: I have not tested the Adafruit breakout yet.
+ REV3 still supports the Pololu breakout but also includes a header for the [Adafruit SD Breakout](https://www.adafruit.com/product/254), which is also available from [Mouser](https://www.mouser.com/ProductDetail/Adafruit/254?qs=sGAEpiMZZMsMyYRRhGMFNu9gxkKdu10TYKPWLeYCwDQ%3d) and [Digi-Key](https://www.digikey.com/product-detail/en/adafruit-industries-llc/254/1528-1462-ND/5761230).
 - [Tayda Electronics](https://www.taydaelectronics.com/) is a cheap source for commodity components (resistors, capacitors, header pins, etc.), but they do not carry the chips used by the RC2014.  Tayda part numbers are also listed in the BOM.
 - For headers, I recommend buying 40-pin header and breaking it apart as needed. This is less expensive than buying individual pieces with the correct amount of pins for each connector.
 
@@ -30,8 +30,9 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 
 ![Board Image](https://raw.githubusercontent.com/jblang/z80ctrl/master/board.jpg)
 
-# Flashing the Firmware
+# Installing a Bootloader
 
+- AVRs provided in the kits come with the bootloader already installed.
 - I highly recommend using the [MightyCore](https://github.com/MCUdude/MightyCore) bootloader so that the AVR can be programmed over the serial port.
 - Important! If you have the REV1 board, the AVR must be programmed with the bootloader before it is socketed into the board. REV2 board adds an ISP header.
 - The easiest way to flash the bootloader is using a stand-alone [AVR programmer](https://www.pololu.com/product/3172) and the [Arduino IDE](https://www.arduino.cc/). 
@@ -44,20 +45,28 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
   - BOD: "2.7v"
   - Port: (the correct port for your ISP)
   - Programmer: (the type of ISP you are using)
-- If you insist on programming it some other way, make sure you use the [optiboot_flash_atmega1284p_UART0_115200_20000000L.hex](https://raw.githubusercontent.com/MCUdude/MightyCore/master/avr/bootloaders/optiboot_flash/atmega1284p/optiboot_flash_atmega1284p_UART0_115200_20000000L.hex) bootloader file, and that your fuses are set to 0xf7 (low), 0xd6 (high), 0xfd (extended). For programmers that specify fuse bits individually, fuses named CKSEL3, SPIEN, EESAVE, BOOTRST, and BODLEVEL1 bits should be programmed. All others should be unprogrammed.
-- You will need to use the command-line AVR tools to build the firmware. It does not build from within the Arduino IDE.
-  - You will find avr-gcc and avrdude in the `hardware/tools/avr/bin` subdirectory of your Arduino installation. 
-  - You will also need a version of GNU make ([windows version here](http://gnuwin32.sourceforge.net/packages/make.htm)). 
-  - All the programs must be in your path before you run make.
-  - On Linux (or [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)), you can also install gcc-avr, avr-libc, avrdude, and make packages.
+- If you program it some other way, make sure you use the [optiboot_flash_atmega1284p_UART0_115200_20000000L.hex](https://raw.githubusercontent.com/MCUdude/MightyCore/master/avr/bootloaders/optiboot_flash/atmega1284p/optiboot_flash_atmega1284p_UART0_115200_20000000L.hex) bootloader file, and that your fuses are set to 0xf7 (low), 0xd6 (high), 0xfd (extended). For programmers that specify fuse bits individually, fuses named CKSEL3, SPIEN, EESAVE, BOOTRST, and BODLEVEL1 bits should be programmed. All others should be unprogrammed.
+
+## Obtaining the AVR Toolchain
+
+You will need to obtain the command-line AVR toolchain to build the firmware:
+
+- Windows: Download the [AVR toolchain](http://blog.zakkemble.net/avr-gcc-builds/) for Windows.  This includes all necessary tools. Do *not* use WinAVR; it has not been updated since 2010 and will not build z80ctrl correctly.
+- Linux (or [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)): Install gcc-avr, avr-libc, avrdude, and make packages from your package manager.
+- Mac OS X: Use the [homebrew-avr](https://github.com/osx-cross/homebrew-avr) formulae to install via [Homebrew](https://brew.sh/).  Also install the avrdude package.
+
+## Building z80ctrl Firmware
+
+- Clone the repo using `git clone https://github.com/jblang/z80ctrl/` or download a zip of [master](https://github.com/jblang/z80ctrl/archive/master.zip).
 - You will need to edit the `Makefile` and uncomment and change the configuration options:
-  - At a minimum, you must set `BOARD_REV` to match your hardware revision.
-  - Set the `PORT` variable to match the COM port that your USB-to-Serial adapter uses. Be aware that the COM port may change if you plug the adapter into a different USB port.
+  - At a minimum, you must set `BOARD_REV` to match your hardware revision.  Only REV3 and REV4 is supported by the latest firmware.
+  - Set the `PORT` variable to match the serial port that your USB-to-Serial adapter uses. Be aware that the COM port may change if you plug the adapter into a different USB port.  On Windows this will be COMnn; on Linux, it will be /dev/ttySn; On Mac, it will be something like /dev/cu.usbserial or similar.
   - If you want RAM paging support, set `PAGE_BASE` to the base address of your [RAM/ROM board](https://rc2014.co.uk/modules/512k-rom-512k-ram-module/)'s paging register.  This requires REV3 hardware.
   - If you want support for writing SST flash ROMs, uncomment `SST_FLASH=1`. This requires paging support and REV3 hardware.
   - If you want support for the TMS9918A chip, set `TMS_BASE` to the base address of your chip.  This requires z80ctrl REV3 and a [rc9918](https://github.com/jblang/rc9918) board.
+  - Additional configuration options may have been added since this was written. Read the comments in the Makefile.
 - Connect the SERIAL1 header to a USB serial adapter, making sure that the GND wire is **on top**.  Run `make install` in the repo directory.
-- If all goes well, your z80ctrl board should now be functional. Connect a terminal to the correct COM port at 115200, and you should be greeted with a `z80ctrl` prompt.
+- If all goes well, your z80ctrl board should now be functional. Connect a terminal to the correct serial port at 115200, and you should be greeted with a `z80ctrl` prompt.
 - If you have problems, double check your hardware. Are there cold joints or bridges? Are you running into something on the list of known issues?  Also, double-check that you have programmed the correct fuse bits (see above).
 
 # Installing Software
