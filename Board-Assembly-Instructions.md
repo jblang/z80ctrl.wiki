@@ -60,7 +60,7 @@ You will need to obtain the command-line AVR toolchain to build the firmware:
 - Clone the repo using `git clone https://github.com/jblang/z80ctrl/` or download a zip of [master](https://github.com/jblang/z80ctrl/archive/master.zip).
 - You will need to edit the `Makefile` and uncomment and change the configuration options:
   - At a minimum, you must set `BOARD_REV` to match your hardware revision.  Only REV3 and REV4 is supported by the latest firmware.
-  - Set the `PORT` variable to match the serial port that your USB-to-Serial adapter uses. Be aware that the COM port may change if you plug the adapter into a different USB port.  On Windows this will be COMnn; on Linux, it will be /dev/ttySn; On Mac, it will be something like /dev/cu.usbserial or similar.
+  - Set the `PORT` variable to match the serial port that your USB-to-Serial adapter uses. Be aware that the COM port may change if you plug the adapter into a different USB port.  On Windows this will be `COMn`; on Linux, it will be `/dev/ttySn`; On Mac, it will be something like `/dev/cu.usbserial` or similar.
   - If you want RAM paging support, set `PAGE_BASE` to the base address of your [RAM/ROM board](https://rc2014.co.uk/modules/512k-rom-512k-ram-module/)'s paging register.  This requires REV3 hardware.
   - If you want support for writing SST flash ROMs, uncomment `SST_FLASH=1`. This requires paging support and REV3 hardware.
   - If you want support for the TMS9918A chip, set `TMS_BASE` to the base address of your chip.  This requires z80ctrl REV3 and a [rc9918](https://github.com/jblang/rc9918) board.
