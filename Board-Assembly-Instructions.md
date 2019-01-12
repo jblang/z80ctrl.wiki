@@ -62,7 +62,7 @@ You will need to obtain the command-line AVR toolchain to build the firmware:
   - If you want support for writing SST flash ROMs, uncomment `SST_FLASH=1`. This requires paging support and REV3 hardware.
   - If you want support for the TMS9918A chip, set `TMS_BASE` to the base address of your chip.  This requires z80ctrl REV3 and a [rc9918](https://github.com/jblang/rc9918) board.
   - Additional configuration options may have been added since this was written. Read the comments in the Makefile.
-- Connect the SERIAL1 header to a USB serial adapter, making sure that the GND wire is **on top**.  Run `make install` in the repo directory.
+- Connect the SERIAL1 header to a USB serial adapter, making sure that the GND wire is **on top**.  Run `make install` in the repo directory.  If change any options in the Makefile after building z80ctrl, you must run `make clean` first for the changes to take effect.
 - If all goes well, your z80ctrl board should now be functional. Connect a terminal to the correct serial port at 115200, and you should be greeted with a `z80ctrl` prompt.
 
 # Installing Software
