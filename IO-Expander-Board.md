@@ -35,7 +35,15 @@ A chip select can be activated by setting one of the 4 CS lines (GPB4-GPB7) low 
 
 The board also includes a DS1306+ SPI RTC.  The RTC is connected to the AUXCS1 line, so it can be addressed directly from the AVR without having to use any of the IO expander's pins for chip selects.  The RTC is provided backup power from a CR1216 lithium coin cell battery.  The z80ctrl board will be able to use the RTC to set the dates on files in its FAT filesystem, as well as make the time available to the Z80.
 
-## Bill of Materials
+## Assembly Instructions
+
+[Gerbers](https://cdn.hackaday.io/files/1583386774332992/z80ctrl-iox_rev2_gerbers.zip) for the PCB are available. I highly recommend [JLCPCB](https://jlcpcb.com/) for PCB fabrication. Alternatively, boards can be ordered from the shared project on [OSH Park](https://oshpark.com/shared_projects/txaliuVZ).
+
+Refer to the [schematic](https://github.com/jblang/z80ctrl/raw/master/iox/z80ctrl-iox.pdf), the picture below, and the bill of materials below for assembly guidance.
+
+[!IOX Board](https://raw.githubusercontent.com/jblang/z80ctrl/master/iox/board.jpg)
+
+### Bill of Materials
 
 | Reference | Part |
 |-|-|
