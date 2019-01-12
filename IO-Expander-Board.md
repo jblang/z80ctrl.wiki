@@ -41,7 +41,7 @@ The board also includes a DS1306+ SPI RTC.  The RTC is connected to the AUXCS1 l
 
 Refer to the [schematic](https://github.com/jblang/z80ctrl/raw/master/iox/z80ctrl-iox.pdf), the picture below, and the bill of materials below for assembly guidance.
 
-[!IOX Board](https://raw.githubusercontent.com/jblang/z80ctrl/master/iox/board.jpg)
+![IOX Board](https://raw.githubusercontent.com/jblang/z80ctrl/master/iox/board.jpg)
 
 ### Bill of Materials
 
