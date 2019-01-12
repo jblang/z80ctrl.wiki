@@ -10,7 +10,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 - The clock, serial, rom, and CF boards are not required, but you may also want to order these if you also plan to run the RC2014 without the z80ctrl board.  A [complete kit](https://www.tindie.com/products/Semachthemonkey/rc2014-pro-homebrew-z80-computer-kit/) is available.
 
 # Obtaining Parts
-- [Kits](https://www.tindie.com/products/mfkamprath/z80ctrl-card-kit-for-rc2014/) are available on Tindie
+- [Kits](https://www.tindie.com/products/mfkamprath/z80ctrl-card-kit-for-rc2014/) are available on Tindie. These include the PCB and all necessary components.
 - [Gerbers](https://cdn.hackaday.io/files/1583386774332992/z80ctrl_rev4_gerber.zip) are available on Hackaday. I highly recommend [JLCPCB](https://jlcpcb.com/) for PCB fabrication.
 - You can also order PCBs directly on [OSH Park](https://oshpark.com/shared_projects/J9AJJfLd) if you prefer. 
 - A [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV4.csv) CSV is available in the repo.  Note that these part numbers are furnished as a convenience and other parts with similar values will usually work.
