@@ -11,8 +11,8 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 
 # Obtaining Parts
 - [Kits](https://www.tindie.com/products/mfkamprath/z80ctrl-card-kit-for-rc2014/) are available on Tindie
-- You can order PCBs directly on [OSH Park](https://oshpark.com/projects/9QTa9yfi). 
-- If you want to manufacture them elsewhere, the [Gerbers](https://cdn.hackaday.io/files/1583386774332992/z80ctrl_rev3_gerber.zip) are available on Hackaday. 
+- [Gerbers](https://cdn.hackaday.io/files/1583386774332992/z80ctrl_rev4_gerber.zip) are available on Hackaday. I highly recommend [JLCPCB](https://jlcpcb.com/) for PCB fabrication.
+- You can also order PCBs directly on [OSH Park](https://oshpark.com/shared_projects/J9AJJfLd) if you prefer. 
 - A [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV4.csv) CSV is available in the repo.  Note that these part numbers are furnished as a convenience and other parts with similar values will usually work.
 - The CSV can be uploaded to [Digi-Key](https://www.digikey.com/) or [Mouser](https://www.mouser.com/) to add the items directly to your cart. 
 - The [SD Breakout](https://www.pololu.com/product/2587) board used on REV1 and REV2 must be ordered directly from Pololu. 
@@ -22,7 +22,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 
 # Assembly Tips
 
-- Refer to the [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV2.csv) and the [schematic](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl.pdf) to match parts to their labels on the PCB.
+- Refer to the [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV4.csv) and the [schematic](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl.pdf) to match parts to their labels on the PCB.
 - Check the [hardware issues](https://github.com/jblang/z80ctrl/wiki/Known-Issues) page for a list of known problems and their fixes.
 - Read through the [z80ctrl board trials and tribulations](https://groups.google.com/forum/#!topic/rc2014-z80/yc8g_ugiseo) thread to see what problems others have encountered, and if you don't see an answer to your problem, feel free to ask.
 - Watch this [YouTube video](https://www.youtube.com/watch?v=_iZxZO_yfaE) for a tour of the PCB.
