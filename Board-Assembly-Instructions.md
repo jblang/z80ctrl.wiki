@@ -64,7 +64,6 @@ You will need to obtain the command-line AVR toolchain to build the firmware:
   - Additional configuration options may have been added since this was written. Read the comments in the Makefile.
 - Connect the SERIAL1 header to a USB serial adapter, making sure that the GND wire is **on top**.  Run `make install` in the repo directory.
 - If all goes well, your z80ctrl board should now be functional. Connect a terminal to the correct serial port at 115200, and you should be greeted with a `z80ctrl` prompt.
-- If you have problems, double check your hardware. Are there cold joints or bridges? Are you running into something on the list of known issues?  Also, double-check that you have programmed the correct fuse bits (see above).
 
 # Installing Software
 
