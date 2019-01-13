@@ -26,7 +26,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 - Refer to the photo below:
 
 ![Board Image](https://raw.githubusercontent.com/jblang/z80ctrl/master/board.jpg)
-- Read through the [z80ctrl board trials and tribulations](https://groups.google.com/forum/#!topic/rc2014-z80/yc8g_ugiseo) thread to see what problems others have encountered, and if you don't see an answer to your problem, feel free to ask.
+- Search for z80ctrl on the [RC2014 Google Group](https://groups.google.com/forum/#!forum/rc2014-z80), and if you don't find a solution to your problem, feel free to ask.
 
 # Installing a Bootloader
 
