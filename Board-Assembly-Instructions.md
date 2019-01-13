@@ -42,7 +42,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
   - BOD: "2.7v"
   - Port: (the correct port for your ISP)
   - Programmer: (the type of ISP you are using)
-- If you program it some other way, make sure you use the [optiboot_flash_atmega1284p_UART0_115200_20000000L.hex](https://raw.githubusercontent.com/MCUdude/MightyCore/master/avr/bootloaders/optiboot_flash/atmega1284p/optiboot_flash_atmega1284p_UART0_115200_20000000L.hex) bootloader file, and that your fuses are set to 0xf7 (low), 0xd6 (high), 0xfd (extended). For programmers that specify fuse bits individually, fuses named CKSEL3, SPIEN, EESAVE, BOOTRST, and BODLEVEL1 bits should be programmed. All others should be unprogrammed.
+- If you program it some other way, make sure you use the [optiboot_flash_atmega1284p_UART0_115200_20000000L.hex](https://raw.githubusercontent.com/MCUdude/MightyCore/master/avr/bootloaders/optiboot_flash/bootloaders/atmega1284p/20000000L/optiboot_flash_atmega1284p_UART0_115200_20000000L_eeprom_support.hex) bootloader file, and that your fuses are set to 0xf7 (low), 0xd6 (high), 0xfd (extended). For programmers that specify fuse bits individually, fuses named CKSEL3, SPIEN, EESAVE, BOOTRST, and BODLEVEL1 bits should be programmed. All others should be unprogrammed.
 
 # Obtaining the AVR Toolchain
 
