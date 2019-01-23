@@ -27,6 +27,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 
 ![Board Image](https://raw.githubusercontent.com/jblang/z80ctrl/master/board.jpg)
 - Search for z80ctrl on the [RC2014 Google Group](https://groups.google.com/forum/#!forum/rc2014-z80), and if you don't find a solution to your problem, feel free to ask.
+- Note that U3 has changed from a 74HCT74 (dual flip-flop) in REV3 and earlier to a 74HCT02 (quad NOR gate) in REV4 and alter.
 - For LED D2, the cathode (short leg) should go into the square pad.
 - If you do not wish to export serial signals from the AVR onto the RC2014 bus (for example, if you intend to use an external serial board),  you have three options:
   - Isolate the signals on the bus
