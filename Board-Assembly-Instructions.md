@@ -27,6 +27,21 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 
 ![Board Image](https://raw.githubusercontent.com/jblang/z80ctrl/master/board.jpg)
 - Search for z80ctrl on the [RC2014 Google Group](https://groups.google.com/forum/#!forum/rc2014-z80), and if you don't find a solution to your problem, feel free to ask.
+- For LED D2, the cathode (short leg) should go into the square pad.
+- If you do not wish to export serial signals from the AVR onto the RC2014 bus (for example, if you intend to use an external serial board),  you have three options:
+  - Isolate the signals on the bus
+  - Omit the pins from the bus header (RX1/TX1 are the fifth pins from the right on both the top and bottom headers; RX2/TX2 are the fourth from the right).
+  - Cut the traces leading to these pins on the z80ctrl board.
+
+# Jumper configuration
+
+- J9 (CLK/WAIT) jumper should be shorted in the CLK (left) position. The WAIT (right) position is intended to allow the z80ctrl to work with an external clock source but software support for this has not been written yet.
+- J4 (IO WAIT ADDR) jumper should be shorted in the far right position (all addresses).  Refer to the silkscreen on the back of the board for a list of address ranges configured by this jumper. If you are sure you have compiled z80ctrl so it will only respond to addresses within a certain range, you can short that range. However, be careful: if the z80ctrl responds to an address for which IO wait states are not enabled, unexpected behavior will result.  If you get stuck in an endless loop when you boot CP/M, double-check this jumper.
+- JP1 (VCC) can be shorted to provide power from your USB-to-serial adapter for initial programming and testing of the board. It should not be used to power the entire RC2014. The jumper should be removed before the z80ctrl card is inserted in the backplane.
+- JP2 can be shorted to export the reset signal to the D8 line on the RC2014 bus so that any I/O expanders will be reset at the same time as the AVR. This line is normally unused in the RC2014, so it is usually safe to repurpose.
+- J3 is an ISP header for programming the AVR. It should not have any jumper blocks on it.
+
+Note: on REV3/REV4 the silkscreen on the back of the board incorrectly identifies JP2 as VCC from SERIAL2.
 
 # Installing a Bootloader
 
