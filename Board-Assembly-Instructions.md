@@ -31,7 +31,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 - For LED D2, the cathode (short leg) should go into the square pad.
 - If you do not wish to export serial signals from the AVR onto the RC2014 bus (for example, if you intend to use an external serial board),  you have three options:
   - Isolate the signals on the bus
-  - Omit the pins from the bus header (RX1/TX1 are the fifth pins from the right on both the top and bottom headers; RX2/TX2 are the fourth from the right).
+  - Omit the pins from the bus header (RX1/TX1 are the fourth and fifth pins from the right on the bottom bus header; RX2/TX2 are the fourth and fifth from the right on the top header).
   - Cut the traces leading to these pins on the z80ctrl board.
 - If you do not wish to export SPI signals from the AVR onto the RC2014 bus, omit the pins or cut the traces leading to the six pins on the rightmost three columns on the bus header. These bus lines are normally unused in a stock RC2014, but may be used by other third party cards.  If you chose not to export these signals, you will not be able to use the I/O expander board.
 # Jumper configuration
