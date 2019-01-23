@@ -21,13 +21,12 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 
 # Assembly Tips
 
-- Refer to the [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV4.csv) and the [schematic](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl.pdf) to match parts to their labels on the PCB.
-- Check the [hardware issues](https://github.com/jblang/z80ctrl/wiki/Known-Issues) page for a list of known problems and their fixes.
-- If you run into trouble, search for z80ctrl on the [RC2014 Google Group](https://groups.google.com/forum/#!forum/rc2014-z80), and if you don't find a solution to your problem, feel free to ask.
 - Refer to the photo below:
 
 ![Board Image](https://raw.githubusercontent.com/jblang/z80ctrl/master/board.jpg)
-
+- Refer to the [bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV4.csv) and the [schematic](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl.pdf) to match parts to their labels on the PCB.
+- Check the [hardware issues](https://github.com/jblang/z80ctrl/wiki/Known-Issues) page for a list of known problems and their fixes.
+- If you run into trouble, search for z80ctrl on the [RC2014 Google Group](https://groups.google.com/forum/#!forum/rc2014-z80), and if you don't find a solution to your problem, feel free to ask.
 - Note that U3 has changed from a 74HCT74 (dual flip-flop) in REV3 and earlier to a 74HCT02 (quad NOR gate) in REV4 and alter.
 - For LED D2, the cathode (short leg) should go into the square pad.
 - If you do not wish to export serial signals from the AVR onto the RC2014 bus (for example, if you intend to use an external serial board),  you have three options:
