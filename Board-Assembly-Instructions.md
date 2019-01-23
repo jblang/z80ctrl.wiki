@@ -34,7 +34,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
   - Isolate the signals on the bus
   - Omit the pins from the bus header (RX1/TX1 are the fifth pins from the right on both the top and bottom headers; RX2/TX2 are the fourth from the right).
   - Cut the traces leading to these pins on the z80ctrl board.
-
+- If you do not wish to export SPI signals from the AVR onto the RC2014 bus, omit the pins or cut the traces leading to the six pins on the rightmost 3 columns on the bus header. These bus lines are normally unused in a stock RC2014, but may be used by other third party cards.  If you chose not to export these signals, you will not be able to use the I/O expander board.
 # Jumper configuration
 
 - J9 (CLK/WAIT) jumper should be shorted in the CLK (left) position. The WAIT (right) position is intended to allow the z80ctrl to work with an external clock source but software support for this has not been written yet.
