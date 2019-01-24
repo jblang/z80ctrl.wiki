@@ -47,9 +47,8 @@ Note: on REV3/REV4 the silkscreen on the back of the board incorrectly identifie
 # Installing a Bootloader
 
 - AVRs provided in the kits come with the bootloader already installed.
-- I highly recommend using the [MightyCore](https://github.com/MCUdude/MightyCore) bootloader so that the AVR can be programmed over the serial port.
-- The easiest way to flash the bootloader is using a stand-alone [AVR programmer](https://www.pololu.com/product/3172) and the [Arduino IDE](https://www.arduino.cc/). 
-- Follow the MightyCore [instructions](https://github.com/MCUdude/MightyCore#how-to-install). Make sure you select the following options in the tools menu:
+- If you source your own AVR, I highly recommend programming it with the [MightyCore](https://github.com/MCUdude/MightyCore) bootloader so that z80ctrl can be updated over the serial port.
+- The easiest way to flash the bootloader is using a stand-alone [AVR programmer](https://www.pololu.com/product/3172) and the [Arduino IDE](https://www.arduino.cc/). Follow the MightyCore [instructions](https://github.com/MCUdude/MightyCore#how-to-install). Make sure you select the following options in the tools menu:
   - Board: "ATmega1284"
   - Pinout: "Standard"
   - Clock: "20 MHz external"
@@ -58,7 +57,7 @@ Note: on REV3/REV4 the silkscreen on the back of the board incorrectly identifie
   - BOD: "2.7v"
   - Port: (the correct port for your ISP)
   - Programmer: (the type of ISP you are using)
-- If you program it some other way, make sure you use the [optiboot_flash_atmega1284p_UART0_115200_20000000L.hex](https://raw.githubusercontent.com/MCUdude/MightyCore/master/avr/bootloaders/optiboot_flash/bootloaders/atmega1284p/20000000L/optiboot_flash_atmega1284p_UART0_115200_20000000L_eeprom_support.hex) bootloader file, and that your fuses are set to 0xf7 (low), 0xd6 (high), 0xfd (extended). For programmers that specify fuse bits individually, fuses named CKSEL3, SPIEN, EESAVE, BOOTRST, and BODLEVEL1 bits should be programmed. All others should be unprogrammed.
+- If you want to program your AVR some other way, make sure you use the [optiboot_flash_atmega1284p_UART0_115200_20000000L.hex](https://raw.githubusercontent.com/MCUdude/MightyCore/master/avr/bootloaders/optiboot_flash/bootloaders/atmega1284p/20000000L/optiboot_flash_atmega1284p_UART0_115200_20000000L_eeprom_support.hex) bootloader image, and that your fuses are set to 0xf7 (low), 0xd6 (high), 0xfd (extended). For programmers that specify fuse bits individually, fuses named CKSEL3, SPIEN, EESAVE, BOOTRST, and BODLEVEL1 bits should be programmed. All others should be unprogrammed.
 
 # Obtaining the AVR Toolchain
 
