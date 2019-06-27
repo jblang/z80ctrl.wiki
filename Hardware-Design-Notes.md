@@ -22,8 +22,6 @@ However, care must be taken to avoid bus contention when switching the bus direc
 
 In my initial design, I was bringing the clock under software control to perform cycle-exact timing when handing the bus back after an I/O request. However, I discovered that this interfered with other peripherals on the bus that relied on having a stable clock frequency, such as a YM2149 sound card.
 
-To prevent the z80ctrl from adding wait states when other peripherals on the bus are being addressed, I have added an address decoder to allow the AVR to be assigned to none, all, or a selectable block of 64 I/O ports ($00-$3F, $40-$7F, $80-$BF and $C0-$FF). The flip flop will only trigger a wait state if the I/O address is within the selected range. I'm using half of a 74HC139 dual 2-to-4 decoder to do this.
-
 # Halting
 
 The HALT input on the AVR is connected to the Z80 through a diode so that it can also be grounded using a push button without shorting the halt pin on the Z80.  Thus, it is possible to return to the AVR-based monitor system automatically when the Z80 executes a halt instruction, or manually by pressing the halt button.  The HALT pin has the internal pullup resistor enabled so that the halt signal is high (inactive) when neither the HALT signal is asserted by the Z80 nor the button is pressed. When the HALT signal is detected, the AVR stops the Z80's clock and returns control to its own command-line interface.  To prevent constant checking of the HALT line on the I/O expander from adding extra latency to I/O request loop, I only check it once every 64K iterations of the run loop.
