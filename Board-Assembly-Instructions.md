@@ -37,7 +37,7 @@ The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014
 # Jumper configuration
 
 - J9 (CLK/WAIT) jumper should be shorted in the CLK (left) position. The WAIT (right) position is intended to allow the z80ctrl to work with an external clock source but software support for this has not been written yet.
-- J4 (IO WAIT ADDR) jumper should be shorted in the far right position (all addresses).  Refer to the silkscreen on the back of the board for a list of address ranges configured by this jumper. If you are sure you have compiled z80ctrl so it will only respond to addresses within a certain range, you can short that range. However, be careful: if the z80ctrl responds to an address for which IO wait states are not enabled, unexpected behavior will result.  If you get stuck in an endless loop when you boot CP/M, double-check this jumper.
+- J4 (IO WAIT ADDR) jumper should be shorted in the far right position (all addresses).  Other settings may not work correctly (see [known issues]).  If you get stuck in an endless loop when you boot CP/M, double-check this jumper.
 - JP1 (VCC) can be shorted to provide power from your USB-to-serial adapter for initial programming and testing of the board. It should not be used to power the entire RC2014. The jumper should be removed before the z80ctrl card is inserted in the backplane.
 - JP2 can be shorted to export the reset signal to the D15 line on the RC2014 bus so that any I/O expanders will be reset at the same time as the AVR. This line is normally unused in the RC2014, so it is usually safe to repurpose.
 - J3 is an ISP header for programming the AVR. It should not have any jumper blocks on it.
