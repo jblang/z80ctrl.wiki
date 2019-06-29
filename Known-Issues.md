@@ -11,7 +11,7 @@
 
 # REV3/REV4 Board
 
-- J4 (IO WAIT ADDR) jumper should be shorted in the far right position (all addresses). Other settings may not work correctly.  Originally the intention of this jumper was to allow wait states to be introduced only for a subset of the IO addresses that the AVR is meant to handle; however, since REV3, z80ctrl no longer works correctly unless wait states are enabled for all IO addresses. Whenever the AVR sees the IORQ line asserted, it attempts to check the address bus to see if the address requested is one it should handle. If wait states are not enabled, the address on the bus may no longer be valid when the AVR checks it and the AVR will attempt the random noise on the bus as an address and may erroneously attempt to handle the IO request.
+- J4 (IO WAIT ADDR) jumper must be shorted in the far right position (all addresses). Other settings will not work correctly.  Originally the intention of this jumper was to allow wait states to be introduced only for a subset of the IO addresses that the AVR is meant to handle; however, since REV3, z80ctrl the AVR is connected directly to the IORQ line so it sees the signal even if a wait state is not generated and will attempt to check the address bus to see if the address requested is one it should handle. If wait states are not enabled for that address, the Z80 will have already moved on, and the address on the bus is no longer valid.  The AVR may erroneously attempt to handle the IO request for the invalid address and cause bus contention.
 
 # REV5 Board
 
