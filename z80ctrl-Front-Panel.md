@@ -6,20 +6,20 @@ The desire is to have a front panel similar to the Altair 8800 but customized fo
 
 ```
 --------------------------------------------
-S    S    S    S    S    S    S    S    B
-7    6    5    4    3    2    1    0    DEC
-L    L    L    L    L    L    L    L    B
+S    S    S    S    S    S    S    S
+7    6    5    4    3    2    1    0
+ L    L    L    L    L    L    L    L    B
 A15  A14  A13  A12  A11  A10  A9   A8   DAH
-L    L    L    L    L    L    L    L    B
+ L    L    L    L    L    L    L    L    B
 A7   A6   A5   A4   A3   A2   A1   A0   DAL
-L    L    L    L    L    L    L    L    B
+ L    L    L    L    L    L    L    L    B
 D7   D6   D5   D4   D3   D2   D1   D0   DD
-L    L    L    L    L    L    L    L    B
+ L    L    L    L    L    L    L    L    B
 CLK  BR   BA   WAIT HALT RST  INT  NMI  INC
-L    L    L    L    L    L	   L    L    
-MEM  IO   M1   RFSH RD   WR        TX1  RX1  
-B    B    B    B    B    B    B    L    L
-R/D  C-   C+   RST  BRK  STEP CONT TX2  RX2
+ L    L    L    L    L                   B
+MEM  IO   M1   RFSH RD   WR             DEC
+ B    B    B    B    B    B    B
+R/D  C-   C+   RST  BRK  STEP CONT
 -------------------------------------------
 ```
 
