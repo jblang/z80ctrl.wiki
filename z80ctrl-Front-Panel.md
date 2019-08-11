@@ -15,7 +15,7 @@ A7   A6   A5   A4   A3   A2   A1   A0   DAL
 L    L    L    L    L    L    L    L    B
 D7   D6   D5   D4   D3   D2   D1   D0   DD
 L    L    L    L    L    L    L    L    B
-CLK  BR   BA   WAIT HALT RST  INT  NMI  
+CLK  BR   BA   WAIT HALT RST  INT  NMI  INC
 L    L    L    L    L    L	   L    L    
 MEM  IO   M1   RFSH RD   WR        TX1  RX1  
 B    B    B    B    B    B    B    L    L
