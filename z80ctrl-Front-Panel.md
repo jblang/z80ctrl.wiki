@@ -23,9 +23,9 @@ R/D  C-   C+   RST  BRK  STEP CONT TX2  RX2
 -------------------------------------------
 ```
 
-L = LED
-S = toggle switch
-B = button
+- L = LED
+- S = toggle switch
+- B = button
 
 ### LEDs
 
