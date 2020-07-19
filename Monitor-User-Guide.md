@@ -294,6 +294,7 @@ SCM.BIN
 
 The `md` command will make a new directory.
 
+```
 z80ctrl:/>md test
 z80ctrl:/>dir
 MSX/         TEST/        TMS/         DISKS/       VGM/         HITECH/
