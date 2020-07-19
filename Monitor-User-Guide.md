@@ -1,84 +1,221 @@
+This is a quick start guide to introduce you to the most important z80ctrl features.  Not every command is covered.  I have also made a more in depth [YouTube video](https://www.youtube.com/watch?v=5hJ0k5ZuQRE) demonstrating the monitor software.
+
 # Monitor Commands
 
-When the monitor starts up, it displays the version and then prompts for input with `z80ctrl>`.
+When the monitor starts up, it displays the logo and then prompts for input with `z80ctrl>`.
 
 ```
-z80ctrl 0.9 by J.B. Langston
-
+      ___   ___       _        _
+  ___( _ ) / _ \  ___| |_ _ __| |
+ |_  / _ \| | | |/ __| __| '__| |
+  / / (_) | |_| | (__| |_| |  | |
+ /___\___/ \___/ \___|\__|_|  |_|
+ by J.B. Langston (d03d632)
 
 type help to list available commands
-z80ctrl>
+z80ctrl:/>
 ```
 
-We can type `help` to get a list of available commands.  Each command is shown followed by a short description.
+The hex number in parentheses is the git commit hash ofthis build. If you report a problem, it helps me to know what version you're using.
+
+Type `help` to get a list of available commands.  Each command is shown followed by a short description.
 
 ```
-z80ctrl>help
+z80ctrl:/>help
 available commands:
-attach  attach virtual uart to physical uart
+assign  assign a device to a port
+attach  attach virtual uart
 base    set the base memory address
 baud    configure UART baud rate
 boot    boot from specified disk image
 bus     display low-level bus status
 break   set breakpoints
-c       shorthand to continue debugging
+cd      change directory
 clkdiv  set Z80 clock divider
 cls     clear screen
-debug   debug code at address
-dir     shows directory listing
+copy    copy a file (alias cp)
+date    display or set the date on the rtc
+debug   debug code at address (alias c)
+del     erase a file (alias era, rm)
+dir     shows directory listing in long format
 disasm  disassembles memory location
-do      exeucte a batch file
-dump    dump memory in hex and ascii
-erase   erase flash ROM
+do      execute a batch file
+dump    dump memory in hex and ascii (alias d)
 fill    fill memory with byte
-flash   flash file to ROM
+halt    enable or disable halt
+haltkey enable halt via keyboard shortcut
 help    list available commands
 in      read a value from a port
 loadbin load binary file to memory
 loadhex load intel hex file to memory
+ls      shows directory listing in wide format
+mkdir   create a subdirectory (alias md)
 mount   mount a disk image
 out     write a value to a port
 poke    poke values into memory
+ren     rename/move a file or directory (alias mv)
 run     execute code at address
-reset   reset the processor, with optional vector
 savebin save binary file from memory
 savehex save intel hex file from memory
-s       shorthand for step
-step    step processor N cycles
+screen  set screen size
+step    step processor N cycles (alias s)
+tmsreg  report tms registers
 tmsdump dump tms memory in hex and ascii
 tmsfill fill tms memory with byte
 tmslbin load binary file to tms memory
 unmount unmount a disk image
 watch   set watch points
-z80ctrl>
+xmrx    receive a file via xmodem
+xmtx    send a file via xmodem
+z80ctrl:/>
 ```
 
 Any command that requires options will display its usage if we try to run it without any options.
 
 ```
-z80ctrl>mount
+z80ctrl:/>mount
 usage: mount <drive #> <filename>
 ```
 
-The `dir` command will list the files available on the SD card.  Directories are indicated by a trailing `/`.  We can list the files within a directory by passing the directory name to the `dir` command.
+# File management commands
+
+z80ctrl provides the standard DOS-like commands for managing files. All of them work like you would expect.  The z80ctrl prompt shows the currently active directory.
 
 ```
-z80ctrl>dir
-SYSTEM~1/     SCMON.HEX     HELLO.HEX     CPM2S.DSK     Z80OPS.HEX
-CPM2D.DSK     SIMH/         DBL/
-8 item(s)
-z80ctrl>dir dbl
-CPM1-24K.DSK  CPM1-48K.DSK  CPM2-48K.DSK  CPM2-56K.DSK  CPM2-63K.DSK
-CPM2B24K.DSK  CPM2B63K.DSK  GAMES.DSK     KERMIT.DSK    SUPERC~1.DSK
-SYSDEV.DSK    SYSGEN.DSK    WORDSTAR.DSK  ZORK.DSK      BASCOM.DSK
-BASGAMES.DSK  BDSC.DSK
-17 item(s)
-z80ctrl>
+z80ctrl:/>dir
+MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
+ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/         MISC/
+CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
+SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
+SCM.BIN
+25 item(s)
+z80ctrl:/>md test
+z80ctrl:/>dir
+MSX/         TEST/        TMS/         DISKS/       VGM/         HITECH/
+BBCBASIC/    ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/
+MISC/        CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/
+BASIC/       SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/
+SCM.HEX      SCM.BIN
+26 item(s)
+z80ctrl:/>cd test
+z80ctrl:/TEST>dir
+
+file not found
+z80ctrl:/TEST>cd ..
+z80ctrl:/>copy hello.prg test
+z80ctrl:/>cd test
+z80ctrl:/TEST>dir
+HELLO.PRG
+1 item(s)
+z80ctrl:/TEST>copy hello.prg hello2.prg
+z80ctrl:/TEST>dir
+HELLO.PRG    HELLO2.PRG
+2 item(s)
+z80ctrl:/TEST>ren hello2.prg hello3.prg
+z80ctrl:/TEST>dir
+HELLO.PRG    HELLO3.PRG
+2 item(s)
+z80ctrl:/TEST>del hello3.prg
+z80ctrl:/TEST>dir
+HELLO.PRG
+1 item(s)
+z80ctrl:/TEST>del hello.prg
+z80ctrl:/TEST>dir
+
+file not found
+z80ctrl:/TEST>cd ..
+z80ctrl:/>rd test
+z80ctrl:/>dir
+MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
+ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/         MISC/
+CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
+SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
+SCM.BIN
+25 item(s)
+z80ctrl:/>
+```
+
+In most cases aliases are provided for the DOS, Linux, and CP/M name of the command, and any version will work the same. For example, `del` also recognizes `rm` and `era`.
+
+```
+z80ctrl:/>cd cpm
+z80ctrl:/CPM>
 ```
 
 # Loading and Running Programs
 
-z80ctrl supports loading and saving memory to and from Intel hex files.  The load process prints out a message for each line in the hex file showing how many bytes were loaded and to what address. At the end of the process, the total number of bytes loaded is displayed.
+z80ctrl provides multiple ways to load and run programs.
+
+- Run a CP/M .COM program by typing its name (with or without the extension)
+- Run a z80ctrl .PRG program by typing its name (with or without the extension)
+- Explicitly load a binary or hex file using the `loadbin` and `loadhex` commands
+- Explicitly run code at a specified address using the `run` comamnd
+
+To run CP/M programs, z80ctrl requires a BDOS stub file called [bdos.bin](https://github.com/jblang/z80ctrl/blob/master/examples/bdos.bin) in the root directory. This can also be assembled from [bdos.asm](https://github.com/jblang/z80ctrl/blob/master/examples/bdos.asm) file using [sjasm](http://www.xl2s.tk/).  
+
+.COM programs can be run just by typing their name. The extension is optional. If the program's name conflicts with a built-in z80ctrl command, the .COM extension can be included to force z80ctrl to run the program instead of running the built-in command. z80ctrl's BDOS emulation allows CP/M programs to access files directly from the FAT32 filesystem on the SD card without requiring a disk image. The program can access any file in the current directory via the A: drive. 
+
+```
+z80ctrl:/BASIC>dir
+BASCOM.COM   BASCOM.HLP   BASCOM.SUB   BASCOM2.HLP  BASLIB.REL   BCLOAD
+BLACKJAK.BAS BLACKJAK.COM BLACKJAK.INT BRUN.COM     CB80.COM     CB80.IRL
+CB80.OV1     CB80.OV2     CB80.OV3     CB80.SUB     CBASE2.COM   CBASIC.COM
+CBASIC.SUB   CBASXREF.COM CHASE.BAS    CRUN.COM     CRUN2.COM    DEMOGRAF.BAS
+ELIZA.BAS    GRAPHCOM.BAS GRAPHR.BAS   GSXPREP.BAS  HAMURS.BAS   HORSE.BAS
+KING4K.BAS   LANDER4K.BAS LIB.COM      LINK.COM     LK80.COM     MBASIC.COM
+MBASIC45.COM MBASIC51.COM MBASIC52.COM MSTMND.BAS   OBSLIB.REL   RANTEST.ASC
+RANTEST.BAS  RANTEST.COM  READ.ME      ROCKET.BAS   SAMPLE.BAS   SAMPLE.SUB
+SIEVE.BAS    STARTREK.BAS TAXMAN.BAS   TRADE.BAS    TSTCIR.BAS   WUMPUS4K.BAS
+XBASIC.COM   LIFE.BAS     DESCEND.BAS  MANDEL.BAS   RTC.BAS
+59 item(s)
+z80ctrl:/BASIC>mbasic chase
+BASIC-80 Rev. 5.21
+[CP/M Version]
+Copyright 1977-1981 (C) by Microsoft
+Created: 28-Jul-81
+37944 Bytes free
+
+
+
+
+
+
+THIS IS THE GAME OF CHASE
+YOU ARE IN A HIGH VOLTAGE MAZE WITH FIVE
+SECURITY MACHINES (+) TRYING TO DESTROY YOU (X).
+YOU MUST MANEUVER THE SECURITY MACHINES INTO
+THE HIGH VOLTAGE FENCE POSTS (O), OR INTO EACH OTHER
+IN ORDER TO SURVIVE.   GOOD LUCK.
+
+MOVES ARE:    1 2 3
+              8 * 4     0  IS NO MOVE
+              7 6 5     9  GIVE UP
+
+ .  .  .  .  .  .  .  .  .  .
+
+OOOOOOOOOOOOOOOOOOOO
+O              +   O
+O    O+    O    O  O       5 SECURITY MACHINES LEFT
+OO   O    +    O   O
+O      +           O
+O        O     O   O
+OX                 O            1 2 3
+OO        OO       O            8 * 4     0  IS NO MOVE
+OO          O O O+ O            7 6 5     9  GIVE UP
+OOOOOOOOOOOOOOOOOOOO
+MOVE? ^C
+Break in 630
+Ok
+system
+
+z80ctrl:/BASIC>
+```
+
+The emulation is not perfect yet and there are a few programs, such as ZDE, which don't work properly, but most programs do.
+
+z80ctrl also has its bare-metal program format called .PRG. The first two bytes of the .PRG file contains the address at which the program should be loaded and executed.  Otherwise, it is just a raw binary file.  This idea is shamelessly stolen from the Commodore 64 files with the same extension.  BDOS runtime support is not provided for .PRG files but they can access any hardware or services provided by z80ctrl directly via the I/O ports.  An example .PRG program [filecopy.asm](https://github.com/jblang/z80ctrl/blob/master/examples/filecopy.asm) is provided, which uses the [filedma.asm](https://github.com/jblang/z80ctrl/blob/master/examples/filedma.asm) library to access the FatFS DMA interface provided by z80ctrl. Using the native FatFS interface is faster than BDOS emulation and can access files in multiple directories.
+
+Finally, Intel Hex files and raw binary files can be loaded and explicitly executed.
 
 ```
 z80ctrl>loadhex hello.hex
@@ -93,9 +230,9 @@ z80ctrl>run 100
 hello, world
 ```
 
-This program has a halt instruction at the end, which stops the Z80 processor and returns control to the monitor.
+This program has a halt instruction at the end, which stops the Z80 processor and returns control to the z80ctrl monitor.
 
-# Booting CP/M
+# CP/M Disk Images
 
 z80ctrl is compatible with unmodified CP/M disk images from the SIMH project and the Altair Clone project.  Disks are mounted by giving a drive number followed by the file to mount on that drive.  z80ctrl supports up to 26 drives (0-25), which correspond to drive letters A-Z in CP/M.  However, depending on the CP/M BIOS, it may not support more than several drives. The SIMH BIOS only supports A-H for traditional floppies and uses DMA transfers for drives I-P. Currently, DMA support is experimental, so use drives A-H for reliable operation.
 
@@ -817,5 +954,3 @@ lz80ctrl>run
 o, world
 z80ctrl>
 ```
-
-I have also made [YouTube video](https://www.youtube.com/watch?v=5hJ0k5ZuQRE) demonstrating the monitor software.
