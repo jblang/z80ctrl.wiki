@@ -137,10 +137,6 @@ z80ctrl:/>
 
 In most cases aliases are provided for the DOS, Linux, and CP/M name of the command, and any version will work the same. For example, `del` also recognizes `rm` and `era`.
 
-```
-z80ctrl:/>cd cpm
-z80ctrl:/CPM>
-```
 
 # Loading and Running Programs
 
