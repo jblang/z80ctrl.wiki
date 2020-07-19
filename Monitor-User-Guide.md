@@ -1,15 +1,8 @@
 This is a quick tutorial to introduce you to the most important z80ctrl features.  Not every command is covered.  I have also made a more in depth [YouTube video](https://www.youtube.com/watch?v=5hJ0k5ZuQRE) demonstrating the monitor software.
 
-# Compatible Software
-- z80ctrl is compatible with disk images from Peter Schorn's [AltairZ80 emulator](https://schorn.ch/altair_4.php). To start with, I recommend downloading [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) from Peter Schorn's [website](https://schorn.ch/altair_4.php).  Copy cpm2.dsk to your SD card and run `boot cpm2.dsk` to boot it. You should get an `A>`.  
-- CP/M 2.2 disk images from the [Altair Clone](https://altairclone.com/downloads/cpm/CPM%202.2/) project will also work, but there's not much there that isn't already available from AltairZ80.
-- The [Humongous CP/M Archive](http://www.classiccmp.org/cpmarchives/) has a massive collection of CP/M software including public domain software from the [Walnut Creek CP/M CD-ROM](http://www.classiccmp.org/cpmarchives/ftp.php?b=cpm/Software/WalnutCD). 
-- Commercial CP/M software is available on the [Retrocomputing Archive](http://www.retroarchive.org/). 
-- Now download more software and have fun!
+# Monitor Basics
 
-# Monitor Commands
-
-When the monitor starts up, it displays the logo and then prompts for input with `z80ctrl>`.
+When the z80ctrl monitor starts up, it displays the logo and then prompts for input with `z80ctrl>`.
 
 ```
       ___   ___       _        _
@@ -84,6 +77,11 @@ z80ctrl:/>mount
 usage: mount <drive #> <filename>
 ```
 
+# Compatible Software
+- z80ctrl is compatible with disk images from Peter Schorn's [AltairZ80 emulator](https://schorn.ch/altair_4.php). To start with, I recommend downloading [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) from Peter Schorn's [website](https://schorn.ch/altair_4.php).  Copy cpm2.dsk to your SD card and run `boot cpm2.dsk` to boot it. You should get an `A>`.  
+- CP/M 2.2 disk images from the [Altair Clone](https://altairclone.com/downloads/cpm/CPM%202.2/) project will also work, but there's not much there that isn't already available from AltairZ80.
+- The [Humongous CP/M Archive](http://www.classiccmp.org/cpmarchives/) has a massive collection of CP/M software including public domain software from the [Walnut Creek CP/M CD-ROM](http://www.classiccmp.org/cpmarchives/ftp.php?b=cpm/Software/WalnutCD). 
+- Commercial CP/M software is available on the [Retrocomputing Archive](http://www.retroarchive.org/). 
 
 # Loading and Running Programs
 
