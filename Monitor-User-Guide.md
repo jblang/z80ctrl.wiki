@@ -1,4 +1,4 @@
-This is a quick tutorial to introduce you to the most important z80ctrl features.  Not every command is covered.  I have also made a more in depth [YouTube video](https://www.youtube.com/watch?v=5hJ0k5ZuQRE) demonstrating the monitor software.
+This is a quick tutorial to introduce the most important z80ctrl features.  Not every command is covered.  I have also made a more in depth [YouTube video](https://www.youtube.com/watch?v=5hJ0k5ZuQRE) demonstrating the monitor software.
 
 # Monitor Basics
 
