@@ -280,6 +280,8 @@ We can halt CP/M using the halt button on the z80ctrl board.  The `z80ctrl>` pro
 
 z80ctrl provides the standard DOS-like commands for managing files. All of them work like you would expect.  The z80ctrl prompt shows the currently active directory.
 
+The `dir` command lists the files in the current directory. Directories are indicated by a trailing `/`.
+
 ```
 z80ctrl:/>dir
 MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
@@ -288,6 +290,10 @@ CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
 SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
 SCM.BIN
 25 item(s)
+```
+
+The `md` command will make a new directory.
+
 z80ctrl:/>md test
 z80ctrl:/>dir
 MSX/         TEST/        TMS/         DISKS/       VGM/         HITECH/
@@ -296,10 +302,20 @@ MISC/        CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/
 BASIC/       SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/
 SCM.HEX      SCM.BIN
 26 item(s)
+```
+
+The `cd` command changes to the new directory. Note that it is now displayed in the prompt.  Running `dir` shows that there are no files in the directory as expected.
+
+```
 z80ctrl:/>cd test
 z80ctrl:/TEST>dir
 
 file not found
+```
+
+We use the `copy` command to copy a file from the root directory, and now it shows up in the `dir` output of the new directory.
+
+```
 z80ctrl:/TEST>cd ..
 z80ctrl:/>copy hello.prg test
 z80ctrl:/>cd test
@@ -310,10 +326,21 @@ z80ctrl:/TEST>copy hello.prg hello2.prg
 z80ctrl:/TEST>dir
 HELLO.PRG    HELLO2.PRG
 2 item(s)
+
+```
+
+The `ren` command changes a file's name.
+
+```
 z80ctrl:/TEST>ren hello2.prg hello3.prg
 z80ctrl:/TEST>dir
 HELLO.PRG    HELLO3.PRG
 2 item(s)
+```
+
+The `del` command removes a file.
+
+```
 z80ctrl:/TEST>del hello3.prg
 z80ctrl:/TEST>dir
 HELLO.PRG
@@ -323,6 +350,11 @@ z80ctrl:/TEST>dir
 
 file not found
 z80ctrl:/TEST>cd ..
+```
+
+The `rd` command will remove an empty directory.
+
+```
 z80ctrl:/>rd test
 z80ctrl:/>dir
 MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
