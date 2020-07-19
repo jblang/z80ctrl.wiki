@@ -1,5 +1,12 @@
 This is a quick tutorial to introduce you to the most important z80ctrl features.  Not every command is covered.  I have also made a more in depth [YouTube video](https://www.youtube.com/watch?v=5hJ0k5ZuQRE) demonstrating the monitor software.
 
+# Compatible Software
+- z80ctrl is compatible with disk images from Peter Schorn's [AltairZ80 emulator](https://schorn.ch/altair_4.php). To start with, I recommend downloading [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) from Peter Schorn's [website](https://schorn.ch/altair_4.php).  Copy cpm2.dsk to your SD card and run `boot cpm2.dsk` to boot it. You should get an `A>`.  
+- CP/M 2.2 disk images from the [Altair Clone](https://altairclone.com/downloads/cpm/CPM%202.2/) project will also work, but there's not much there that isn't already available from AltairZ80.
+- The [Humongous CP/M Archive](http://www.classiccmp.org/cpmarchives/) has a massive collection of CP/M software including public domain software from the [Walnut Creek CP/M CD-ROM](http://www.classiccmp.org/cpmarchives/ftp.php?b=cpm/Software/WalnutCD). 
+- Commercial CP/M software is available on the [Retrocomputing Archive](http://www.retroarchive.org/). 
+- Now download more software and have fun!
+
 # Monitor Commands
 
 When the monitor starts up, it displays the logo and then prompts for input with `z80ctrl>`.
@@ -76,66 +83,6 @@ Any command that requires options will display its usage if we try to run it wit
 z80ctrl:/>mount
 usage: mount <drive #> <filename>
 ```
-
-# File management commands
-
-z80ctrl provides the standard DOS-like commands for managing files. All of them work like you would expect.  The z80ctrl prompt shows the currently active directory.
-
-```
-z80ctrl:/>dir
-MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
-ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/         MISC/
-CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
-SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
-SCM.BIN
-25 item(s)
-z80ctrl:/>md test
-z80ctrl:/>dir
-MSX/         TEST/        TMS/         DISKS/       VGM/         HITECH/
-BBCBASIC/    ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/
-MISC/        CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/
-BASIC/       SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/
-SCM.HEX      SCM.BIN
-26 item(s)
-z80ctrl:/>cd test
-z80ctrl:/TEST>dir
-
-file not found
-z80ctrl:/TEST>cd ..
-z80ctrl:/>copy hello.prg test
-z80ctrl:/>cd test
-z80ctrl:/TEST>dir
-HELLO.PRG
-1 item(s)
-z80ctrl:/TEST>copy hello.prg hello2.prg
-z80ctrl:/TEST>dir
-HELLO.PRG    HELLO2.PRG
-2 item(s)
-z80ctrl:/TEST>ren hello2.prg hello3.prg
-z80ctrl:/TEST>dir
-HELLO.PRG    HELLO3.PRG
-2 item(s)
-z80ctrl:/TEST>del hello3.prg
-z80ctrl:/TEST>dir
-HELLO.PRG
-1 item(s)
-z80ctrl:/TEST>del hello.prg
-z80ctrl:/TEST>dir
-
-file not found
-z80ctrl:/TEST>cd ..
-z80ctrl:/>rd test
-z80ctrl:/>dir
-MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
-ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/         MISC/
-CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
-SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
-SCM.BIN
-25 item(s)
-z80ctrl:/>
-```
-
-In most cases aliases are provided for the DOS, Linux, and CP/M name of the command, and any version will work the same. For example, `del` also recognizes `rm` and `era`.
 
 
 # Loading and Running Programs
@@ -227,6 +174,66 @@ hello, world
 ```
 
 This program has a halt instruction at the end, which stops the Z80 processor and returns control to the z80ctrl monitor.
+
+# File management commands
+
+z80ctrl provides the standard DOS-like commands for managing files. All of them work like you would expect.  The z80ctrl prompt shows the currently active directory.
+
+```
+z80ctrl:/>dir
+MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
+ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/         MISC/
+CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
+SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
+SCM.BIN
+25 item(s)
+z80ctrl:/>md test
+z80ctrl:/>dir
+MSX/         TEST/        TMS/         DISKS/       VGM/         HITECH/
+BBCBASIC/    ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/
+MISC/        CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/
+BASIC/       SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/
+SCM.HEX      SCM.BIN
+26 item(s)
+z80ctrl:/>cd test
+z80ctrl:/TEST>dir
+
+file not found
+z80ctrl:/TEST>cd ..
+z80ctrl:/>copy hello.prg test
+z80ctrl:/>cd test
+z80ctrl:/TEST>dir
+HELLO.PRG
+1 item(s)
+z80ctrl:/TEST>copy hello.prg hello2.prg
+z80ctrl:/TEST>dir
+HELLO.PRG    HELLO2.PRG
+2 item(s)
+z80ctrl:/TEST>ren hello2.prg hello3.prg
+z80ctrl:/TEST>dir
+HELLO.PRG    HELLO3.PRG
+2 item(s)
+z80ctrl:/TEST>del hello3.prg
+z80ctrl:/TEST>dir
+HELLO.PRG
+1 item(s)
+z80ctrl:/TEST>del hello.prg
+z80ctrl:/TEST>dir
+
+file not found
+z80ctrl:/TEST>cd ..
+z80ctrl:/>rd test
+z80ctrl:/>dir
+MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
+ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/         MISC/
+CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
+SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
+SCM.BIN
+25 item(s)
+z80ctrl:/>
+```
+
+In most cases aliases are provided for the DOS, Linux, and CP/M name of the command, and any version will work the same. For example, `del` also recognizes `rm` and `era`.
 
 # CP/M Disk Images
 
