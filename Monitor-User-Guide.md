@@ -16,7 +16,7 @@ type help to list available commands
 z80ctrl:/>
 ```
 
-The hex number in parentheses is the git commit hash ofthis build. If you report a problem, it helps me to know what version you're using.
+The hex number in parentheses is the git commit hash of the build installed on your z80ctrl board. If you report a problem, it helps me to know what version you're using.
 
 Type `help` to get a list of available commands.  Each command is shown followed by a short description.
 
