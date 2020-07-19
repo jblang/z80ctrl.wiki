@@ -86,7 +86,7 @@ You will need to obtain the command-line AVR toolchain to build the firmware:
 # Installing Software
 
 - Format an SD card as FAT32. Copy the [hello.hex](https://raw.githubusercontent.com/jblang/z80ctrl/master/examples/hello.hex) file to it.  Put the card in your z80ctrl board and reset it.  Type `dir` to confirm that it can read the card.  If so, run `loadhex hello.hex` and then `run 100`.  If everything is working correctly, `hello, world` will be printed out.
-- To run CP/M software directly from the SD card's FAT32 filesystem using z80ctrl's BDOS emulation, you need to assemble the provided [BDOS stub](https://github.com/jblang/z80ctrl/blob/master/examples/bdos.asm).  Assemble it using sjasm, rename the output to bdos.bin, and place it in the root directory of your SD card.  Once this is done, CP/M .COM files can be run directly from the z80ctrl prompt.
+- To run CP/M programs, z80ctrl requires a BDOS stub file called [bdos.bin](https://github.com/jblang/z80ctrl/blob/master/examples/bdos.bin) in the root directory of your SD card. This can also be assembled from [bdos.asm](https://github.com/jblang/z80ctrl/blob/master/examples/bdos.asm) file using [sjasm](http://www.xl2s.tk/).
 - Refer to the [user's guide](https://github.com/jblang/z80ctrl/wiki/Monitor-User-Guide) for an in-depth tutorial on the z80ctrl monitor interface.
 - Look at the list of [Compatible Z80 Software](https://github.com/jblang/z80ctrl/wiki/Compatible-Z80-Software). To start with, I recommend downloading [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) from Peter Schorn's [website](https://schorn.ch/altair_4.php).  Copy cpm2.dsk to your SD card and run `boot cpm2.dsk` to boot it. You should get an `A>`.
 - Now download more software and have fun!
