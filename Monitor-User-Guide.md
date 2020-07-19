@@ -83,7 +83,7 @@ usage: mount <drive #> <filename>
 - The [Humongous CP/M Archive](http://www.classiccmp.org/cpmarchives/) has a massive collection of CP/M software including public domain software from the [Walnut Creek CP/M CD-ROM](http://www.classiccmp.org/cpmarchives/ftp.php?b=cpm/Software/WalnutCD). 
 - Commercial CP/M software is available on the [Retrocomputing Archive](http://www.retroarchive.org/). 
 
-# Loading and Running Programs
+# Running Programs
 
 z80ctrl provides multiple ways to load and run programs.
 
@@ -92,7 +92,7 @@ z80ctrl provides multiple ways to load and run programs.
 - Explicitly load a binary or hex file using the `loadbin` and `loadhex` commands
 - Explicitly run code at a specified address using the `run` comamnd
 
-To run CP/M programs, z80ctrl requires a BDOS stub file called [bdos.bin](https://github.com/jblang/z80ctrl/blob/master/examples/bdos.bin) in the root directory. This can also be assembled from [bdos.asm](https://github.com/jblang/z80ctrl/blob/master/examples/bdos.asm) file using [sjasm](http://www.xl2s.tk/).  
+**Important**: To run CP/M programs, z80ctrl requires a BDOS stub file called [bdos.bin](https://github.com/jblang/z80ctrl/blob/master/examples/bdos.bin) in the root directory. This can also be assembled from [bdos.asm](https://github.com/jblang/z80ctrl/blob/master/examples/bdos.asm) file using [sjasm](http://www.xl2s.tk/).  
 
 .COM programs can be run just by typing their name. The extension is optional. If the program's name conflicts with a built-in z80ctrl command, the .COM extension can be included to force z80ctrl to run the program instead of running the built-in command. z80ctrl's BDOS emulation allows CP/M programs to access files directly from the FAT32 filesystem on the SD card without requiring a disk image. The program can access any file in the current directory via the A: drive. 
 
@@ -156,7 +156,7 @@ The emulation is not perfect yet and there are a few programs, such as ZDE, whic
 
 z80ctrl will also automatically load and run files with a .PRG extension. The first two bytes of the .PRG file must contain the address at which the program will be loaded and executed.  Otherwise, it is just a raw binary file.  This idea is stolen from the Commodore 64 files with the same extension.  BDOS runtime support is not provided for .PRG files but they can access any hardware or services provided by z80ctrl directly via the I/O ports.  An example .PRG program [filecopy.asm](https://github.com/jblang/z80ctrl/blob/master/examples/filecopy.asm) is provided, which uses the [filedma.asm](https://github.com/jblang/z80ctrl/blob/master/examples/filedma.asm) library to access the FatFS DMA interface provided by z80ctrl. Using the native FatFS interface is faster than BDOS emulation and can access files in multiple directories.
 
-Finally, Intel Hex files and raw binary files can be loaded and explicitly executed.
+Finally, Intel Hex files and binary files can be manually loaded and executed.
 
 ```
 z80ctrl>loadhex hello.hex
@@ -170,68 +170,6 @@ Once the program is loaded, it can be run.
 z80ctrl>run 100
 hello, world
 ```
-
-This program has a halt instruction at the end, which stops the Z80 processor and returns control to the z80ctrl monitor.
-
-# File management commands
-
-z80ctrl provides the standard DOS-like commands for managing files. All of them work like you would expect.  The z80ctrl prompt shows the currently active directory.
-
-```
-z80ctrl:/>dir
-MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
-ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/         MISC/
-CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
-SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
-SCM.BIN
-25 item(s)
-z80ctrl:/>md test
-z80ctrl:/>dir
-MSX/         TEST/        TMS/         DISKS/       VGM/         HITECH/
-BBCBASIC/    ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/
-MISC/        CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/
-BASIC/       SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/
-SCM.HEX      SCM.BIN
-26 item(s)
-z80ctrl:/>cd test
-z80ctrl:/TEST>dir
-
-file not found
-z80ctrl:/TEST>cd ..
-z80ctrl:/>copy hello.prg test
-z80ctrl:/>cd test
-z80ctrl:/TEST>dir
-HELLO.PRG
-1 item(s)
-z80ctrl:/TEST>copy hello.prg hello2.prg
-z80ctrl:/TEST>dir
-HELLO.PRG    HELLO2.PRG
-2 item(s)
-z80ctrl:/TEST>ren hello2.prg hello3.prg
-z80ctrl:/TEST>dir
-HELLO.PRG    HELLO3.PRG
-2 item(s)
-z80ctrl:/TEST>del hello3.prg
-z80ctrl:/TEST>dir
-HELLO.PRG
-1 item(s)
-z80ctrl:/TEST>del hello.prg
-z80ctrl:/TEST>dir
-
-file not found
-z80ctrl:/TEST>cd ..
-z80ctrl:/>rd test
-z80ctrl:/>dir
-MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
-ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/         MISC/
-CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
-SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
-SCM.BIN
-25 item(s)
-z80ctrl:/>
-```
-
-In most cases aliases are provided for the DOS, Linux, and CP/M name of the command, and any version will work the same. For example, `del` also recognizes `rm` and `era`.
 
 # CP/M Disk Images
 
@@ -336,7 +274,67 @@ Bdos Err On C: Bad Sector
 
 We can halt CP/M using the halt button on the z80ctrl board.  The `z80ctrl>` prompt is displayed again.  
 
-# Example Debugging Session
+# File Management
+
+z80ctrl provides the standard DOS-like commands for managing files. All of them work like you would expect.  The z80ctrl prompt shows the currently active directory.
+
+```
+z80ctrl:/>dir
+MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
+ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/         MISC/
+CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
+SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
+SCM.BIN
+25 item(s)
+z80ctrl:/>md test
+z80ctrl:/>dir
+MSX/         TEST/        TMS/         DISKS/       VGM/         HITECH/
+BBCBASIC/    ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/
+MISC/        CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/
+BASIC/       SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/
+SCM.HEX      SCM.BIN
+26 item(s)
+z80ctrl:/>cd test
+z80ctrl:/TEST>dir
+
+file not found
+z80ctrl:/TEST>cd ..
+z80ctrl:/>copy hello.prg test
+z80ctrl:/>cd test
+z80ctrl:/TEST>dir
+HELLO.PRG
+1 item(s)
+z80ctrl:/TEST>copy hello.prg hello2.prg
+z80ctrl:/TEST>dir
+HELLO.PRG    HELLO2.PRG
+2 item(s)
+z80ctrl:/TEST>ren hello2.prg hello3.prg
+z80ctrl:/TEST>dir
+HELLO.PRG    HELLO3.PRG
+2 item(s)
+z80ctrl:/TEST>del hello3.prg
+z80ctrl:/TEST>dir
+HELLO.PRG
+1 item(s)
+z80ctrl:/TEST>del hello.prg
+z80ctrl:/TEST>dir
+
+file not found
+z80ctrl:/TEST>cd ..
+z80ctrl:/>rd test
+z80ctrl:/>dir
+MSX/         TMS/         DISKS/       VGM/         HITECH/      BBCBASIC/
+ZDE/         MUSIC/       HELLO.PRG    CPM/         VDE/         MISC/
+CPM2SRC/     GAMES/       Z80ASM/      BDOS.BIN     WS33/        BASIC/
+SIMHFILE/    WALNUT/      ROMWBW/      CV/          TP3/         SCM.HEX
+SCM.BIN
+25 item(s)
+z80ctrl:/>
+```
+
+In most cases aliases are provided for the DOS, Linux, and CP/M name of the command, and any version will work the same. For example, `del` also recognizes `rm` and `era`.
+
+# Debugging
 
 Sometimes before a debugging session, it's helpful to clear out memory. We can do this with the fill command, and then use dump to confirm that it was cleared.
 
@@ -948,7 +946,7 @@ lz80ctrl>c
         011a    POP AF
         011b    OUT (11H),A
 ```
-We stopped again on an IO write, which is outputting the second l in hello world.  When we're finished debugging, we can `run` the program, and it will continue running at full speed from the location where execution was stopped.  Breakpoints and watches are ignored while running at full speed. The program finishes printing out "o, world". Once the program finishes, it executes a HALT instruction, which stops the Z80 and automatically returns control to the monitor.
+The debugger stopped again on an IO write, which is outputting the second l in hello world.  When finished debugging, just `run` the program, and it will continue running at full speed from the location where execution was stopped.  Breakpoints and watches are ignored while running at full speed. The program finishes printing out "o, world". Once the program finishes, it executes a HALT instruction, which stops the Z80 and automatically returns control to the monitor.
 
 ```
 lz80ctrl>run
