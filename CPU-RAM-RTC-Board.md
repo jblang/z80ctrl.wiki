@@ -24,7 +24,7 @@ The [DS1302+](https://datasheets.maximintegrated.com/en/ds/DS1302.pdf) RTC chip 
 | U5 | DS1302+ serial real-time clock |
 | Y1 | 32 kHz crystal (Citizen CFS-20632768DZBB or similar) |
 | Q1 | 2N7000 or similar N-channel enhancement mode MOSFET |
-| BT1 | CR1216 battery holder (Keystone 3001 or similar) |
+| BT1 | 12mm battery holder (Keystone 3001 or similar) |
 | RN1 | 4x 10K resistor network (Bourns 4605X-AP1-103LF or similar) |
 | R1 | 10K 1/4 watt resistor |
 | C1-C6 | 0.1uf ceramic capacitor |
