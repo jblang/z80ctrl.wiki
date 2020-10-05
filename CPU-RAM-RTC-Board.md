@@ -1,5 +1,7 @@
 This board is intended for use with the z80ctrl board and consolidates a Z80 CPU, 512KB of bankable RAM, and RTC in a single slot.  This board is not usable without the z80ctrl board to initialize the RAM and serve as a bridge from the Z80 to the RTC.
 
+![](https://raw.githubusercontent.com/jblang/z80ctrl/master/z80ram/board.jpg)
+
 ## Z80 CPU
 
 This board is intended to use the Zilog Z84C0010PEG 10MHz Z80 CPU. Other pin-compatible Z80 chips may work, but the z80ctrl can generate a clock signal up to 10MHz, so the CPU should be able to handle this. The CPU is connected to the RAM and RC2014 bus. There are pullup resistors for the NMI, WAIT, BUSRQ, and INT lines to prevent false triggering.  The RESET line is expected to be pulled up on the backplane. The CPU is not directly connected to the RTC chip, so the z80ctrl board is required to access it.
