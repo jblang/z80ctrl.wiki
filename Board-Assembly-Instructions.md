@@ -33,6 +33,7 @@ Note: the clock, serial, rom, and CF boards normally used in an RC2014 are not c
 - Refer to the pictures, bill of materials, and schematics for your revision to match parts to their labels on the PCB.
 - Insert and solder the components in order from shortest to tallest: diodes, resistors, capacitors, crystal, buttons, sockets, SD breakout, angled pin headers, LED, and finally straight pin headers.
 - **Important**: make sure you install the resistors beneath the SD breakout before you solder it in place.  You will not be able to reach them after the SD breakout has been soldered in place.
+- If using the Adafruit SD breakout, be sure to put it into the right row of holes on the board. It will fit into the space for the Pololu breakout but the pinout won't match.
 - For LED D2, the cathode (short leg) should go into the square pad.
 - Check the [hardware issues](https://github.com/jblang/z80ctrl/wiki/Known-Issues) page for a list of known problems and their fixes.
 - If you run into trouble, search for z80ctrl on the [RC2014 Google Group](https://groups.google.com/forum/#!forum/rc2014-z80), and if you don't find a solution to your problem, feel free to ask.
