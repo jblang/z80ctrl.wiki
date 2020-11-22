@@ -60,6 +60,8 @@ Note: the clock, serial, rom, and CF boards normally used in an RC2014 are not c
 - JP2 can be shorted to export the reset signal to the D15 line on the RC2014 bus so that any I/O expanders will be reset at the same time as the AVR. This line is normally unused in the RC2014, so it is usually safe to repurpose.
 - J3 is an ISP header for programming the AVR. It should not have any jumper blocks on it.
 
+Note: on REV3/REV4 the silkscreen on the back of the board incorrectly identifies JP2 as VCC from SERIAL2.
+
 ### REV6
 
 - J9 (CLK/WAIT) jumper should be shorted in the CLK (left) position. The WAIT (right) position is intended to allow the z80ctrl to work with an external clock source but software support for this has not been written yet.
@@ -69,8 +71,6 @@ Note: the clock, serial, rom, and CF boards normally used in an RC2014 are not c
   - The reset signal can be connected to the D15 line on the RC2014 bus so that any I/O expanders will be reset at the same time as the AVR. This line is normally unused in the RC2014, so it is usually safe to repurpose.
   - The RX/TX and RX2/TX2 signals can be connected to the bus. You probably want to do this if you want to use the z80ctrl with the ESP8266 Wi-Fi board or a VGA or Raspberry Pi terminal board.  However, you should disconnect them if you have any other UART boards installed in your system.
 - J3 is an ISP header for programming the AVR. It should not have any jumper blocks on it.
-
-Note: on REV3/REV4 the silkscreen on the back of the board incorrectly identifies JP2 as VCC from SERIAL2.
 
 # Installing a Bootloader
 
