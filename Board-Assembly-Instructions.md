@@ -9,7 +9,7 @@ z80ctrl requires a backplane with an extended RC2014 bus:
 - [RC2014 Backplane Pro](https://www.tindie.com/products/Semachthemonkey/backplane-pro-for-rc2014-z80-homebrew-computer/) (12 slots)
 - [SC112 6 Slot Backplane](https://www.tindie.com/products/tindiescx/sc112-modular-backplane-kit-for-rc2014/)
 - [SC116 3 Slot Backplane](https://www.tindie.com/products/tindiescx/sc116-3-slot-backplane-kit-for-rc2014/)
-- The RC2014 Backplane 8 and other 40 pin backplanes will not work because they lack some signals required by the z80ctrl.
+- The RC2014 Backplane 8 and other 40 pin backplanes will not work because they lack some required signals.
 
 It also requires a Z80 CPU and RAM. The companion [Z80 CPU/RAM/RTC board](https://www.tindie.com/products/mfkamprath/z80ram-cpu-ram-rtc-board-kit-for-rc2014/) board is recommended for use with the z80ctrl.  However it's also compatible with other RAM and CPU boards:
 
