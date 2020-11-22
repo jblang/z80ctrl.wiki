@@ -43,8 +43,6 @@ Note: the clock, serial, rom, and CF boards normally used in an RC2014 are not c
 - [Bill of materials](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_bom_REV4.csv) 
 - [Schematic](https://github.com/jblang/z80ctrl/blob/master/hardware/z80ctrl_schematic_REV4.pdf)
 
-# Jumper configuration
-
 ### REV6
 
 ![REV6 Image](https://raw.githubusercontent.com/jblang/z80ctrl/627bd20382a5ce80610219cfcf521ab24badb2a7/board.jpg)
