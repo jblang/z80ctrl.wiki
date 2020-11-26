@@ -11,11 +11,14 @@ z80ctrl requires a backplane with an extended RC2014 bus:
 - [SC116 3 Slot Backplane](https://www.tindie.com/products/tindiescx/sc116-3-slot-backplane-kit-for-rc2014/)
 - The RC2014 Backplane 8, Backplane 5, and other 40 pin backplanes will **not** work because they lack required signals.
 
-It also requires a Z80 CPU and RAM. The companion [Z80 CPU/RAM/RTC board](https://www.tindie.com/products/mfkamprath/z80ram-cpu-ram-rtc-board-kit-for-rc2014/) board is recommended for use with the z80ctrl.  However it's also compatible with other RAM and CPU boards:
+The only other requirements are a Z80 CPU and RAM. It's compatible with other RAM and CPU boards:
 
-- [Z80 CPU v2.1 board](https://www.tindie.com/products/Semachthemonkey/z80-cpu-v21-for-enhanced-bus-rc2014/).
-- [64K RAM board](https://www.tindie.com/products/Semachthemonkey/64k-ram-module-for-rc2014-z80-homebrew-computer/). The jumpers should be configured for a RAM start address of 0000H.
-- [512K RomWBW board](https://www.tindie.com/products/semachthemonkey/512k-rom-512k-ram-romwbw-module-for-rc2014/). z80ctrl supports flashing the ROM in this board, but the ROM is not used by z80ctrl and can cause some minor compatibility issues with some software.
+- The companion [Z80 CPU/RAM/RTC board](https://www.tindie.com/products/mfkamprath/z80ram-cpu-ram-rtc-board-kit-for-rc2014/) board is recommended for use with the z80ctrl.
+- [Z80 CPU v2.1 board](https://www.tindie.com/products/Semachthemonkey/z80-cpu-v21-for-enhanced-bus-rc2014/) will also work with one of the following:
+  - [64K RAM board](https://www.tindie.com/products/Semachthemonkey/64k-ram-module-for-rc2014-z80-homebrew-computer/). The jumpers should be configured 
+for a RAM start address of 0000H.
+  - [512K RomWBW board](https://www.tindie.com/products/semachthemonkey/512k-rom-512k-ram-romwbw-module-for-rc2014/). z80ctrl supports flashing the ROM in 
+this board, but the ROM is not used by z80ctrl and can cause some minor compatibility issues with some software.
 
 Note: the clock, serial, rom, and CF boards normally used in an RC2014 are not compatible with z80ctrl.
 
