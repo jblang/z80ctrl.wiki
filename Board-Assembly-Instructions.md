@@ -4,7 +4,7 @@ Here are some tips on assembling the z80ctrl board for the RC2014.
 
 The z80ctrl board is designed as a plug-in module for the [RC2014](http://rc2014.co.uk/) retrocomputer kit. 
 
-z80ctrl requires a backplane with an extended RC2014 bus with BUSREQ, BUSACK, WAIT, and HALT signals:
+z80ctrl requires a backplane with an extended RC2014 bus:
 
 - [RC2014 Backplane Pro](https://www.tindie.com/products/Semachthemonkey/backplane-pro-for-rc2014-z80-homebrew-computer/) (12 slots)
 - [SC112 6 Slot Backplane](https://www.tindie.com/products/tindiescx/sc112-modular-backplane-kit-for-rc2014/)
