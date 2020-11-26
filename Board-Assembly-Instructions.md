@@ -11,7 +11,7 @@ z80ctrl requires a backplane with an extended RC2014 bus:
 - [SC116 3 Slot Backplane](https://www.tindie.com/products/tindiescx/sc116-3-slot-backplane-kit-for-rc2014/)
 - The RC2014 Backplane 8, Backplane 5, and other 40 pin backplanes will **not** work because they lack required signals.
 
-The only other requirements are a Z80 CPU and RAM. It's compatible with other RAM and CPU boards:
+The only other requirements are a Z80 CPU and RAM. It's compatible with the following RAM and CPU boards:
 
 - The companion [Z80 CPU/RAM/RTC board](https://www.tindie.com/products/mfkamprath/z80ram-cpu-ram-rtc-board-kit-for-rc2014/) board is recommended for use with the z80ctrl.
 - [Z80 CPU v2.1 board](https://www.tindie.com/products/Semachthemonkey/z80-cpu-v21-for-enhanced-bus-rc2014/) will also work with one of the following:
