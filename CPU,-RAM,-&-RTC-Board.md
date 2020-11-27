@@ -14,7 +14,7 @@ The [DS1302+](https://datasheets.maximintegrated.com/en/ds/DS1302.pdf) RTC chip 
 
 ## Assembly Instructions
 
-- Refer to the picture, [bill of materials](https://github.com/jblang/z80ctrl/blob/master/z80ram/z80ram_bom_REV2.csv), and schematics for your revision to match parts to their labels on the PCB.
+- Refer to the picture, [bill of materials](https://github.com/jblang/z80ctrl/blob/master/z80ram/z80ram_bom_REV2.csv), and [schematics](https://github.com/jblang/z80ctrl/raw/master/z80ram/z80ram_schematic_REV2.pdf) for your revision to match parts to their labels on the PCB.
 - Insert and solder the components in order from shortest to tallest: resistors, crystal, capacitors, sockets, battery holder, and finally angled pin headers headers.
 - Make a solder bump on the GND pad of the battery holder **before** you solder BT1 in place. The battery won't make good contact with the pad otherwise, and it will be hard to add after the fact.
 - The RTC (U5) may be omitted if not desired.  If the RTC is omitted, BT1, Y1, R1, and Q1 can also be omitted.  
