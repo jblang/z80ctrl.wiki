@@ -8,7 +8,7 @@ This board is intended to use the Zilog Z84C0010PEG 10MHz Z80 CPU. Other pin-com
 
 The 512KB RAM is divided into 16 32KB banks, any of which can be mapped into the upper and lower halves of the Z80's 64KB address space.  The two 4-bit bank addresses are stored in an 8-bit register accessible at I/O addresses 70-7FH (D0-DFH on the REV1 board due to a wiring error). All 16 addresses are mirrors of the same register.  The bank register is write-only so software must independently keep track of the current bank addresses. The lower nybble specifies the bank for the lower 32K and the upper nybble specifies the bank for the upper 32K. Therefore a value of 10H maps the first 64K of physical RAM to the Z80's 64K address space. The bank register is not initialized on power up so random banks will be selected until the z80ctrl initializes it.
 
-## DS1302+ Three-Wire RTC
+## DS1302+ RTC
 
 The [DS1302+](https://datasheets.maximintegrated.com/en/ds/DS1302.pdf) RTC chip is connected to the SPI signals that the z80ctrl exposes on the user lines of the RC2014 bus.  The SCK, MISO, and AUXCS1 lines from the z80ctrl board are used.  The MISO line handles both inbound and outbound traffic since the RTC uses a three-wire protocol instead of true SPI.  When the z80ctrl wants to access the RTC, it disables SPI, asserts the AUXCS1 line, and bit-bangs the three-wire protocol using the SCK and MISO lines.  The z80ctrl exposes the RTC to the Z80 on I/O ports 00-02H.  A value of 0 should be written to port 0 to select the RTC (other values may be used to select different SPI peripherals on other boards).  Port 1 should be set to the address of the desired RTC register from the datasheet. The selected value can then be read or written on port 2.
 
