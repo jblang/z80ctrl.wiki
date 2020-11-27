@@ -1,7 +1,5 @@
 This board is intended for use with the z80ctrl board and consolidates a Z80 CPU, 512KB of bankable RAM, and RTC in a single slot.  This board is not usable without the z80ctrl board to initialize the RAM and serve as a bridge from the Z80 to the RTC.
 
-![](https://raw.githubusercontent.com/jblang/z80ctrl/master/z80ram/board.jpg)
-
 ## Z80 CPU
 
 This board is intended to use the Zilog Z84C0010PEG 10MHz Z80 CPU. Other pin-compatible Z80 chips may work, but the z80ctrl can generate a clock signal up to 10MHz, so the CPU should be able to handle this. The CPU is connected to the RAM and RC2014 bus. There are pullup resistors for the NMI, WAIT, BUSRQ, and INT lines to prevent false triggering.  The RESET line is expected to be pulled up on the backplane. The CPU is not directly connected to the RTC chip, so the z80ctrl board is required to access it.
@@ -14,23 +12,15 @@ The 512KB RAM is divided into 16 32KB banks, any of which can be mapped into the
 
 The [DS1302+](https://datasheets.maximintegrated.com/en/ds/DS1302.pdf) RTC chip is connected to the SPI signals that the z80ctrl exposes on the user lines of the RC2014 bus.  The SCK, MISO, and AUXCS1 lines from the z80ctrl board are used.  The MISO line handles both inbound and outbound traffic since the RTC uses a three-wire protocol instead of true SPI.  When the z80ctrl wants to access the RTC, it disables SPI, asserts the AUXCS1 line, and bit-bangs the three-wire protocol using the SCK and MISO lines.  The z80ctrl exposes the RTC to the Z80 on I/O ports 00-02H.  A value of 0 should be written to port 0 to select the RTC (other values may be used to select different SPI peripherals on other boards).  Port 1 should be set to the address of the desired RTC register from the datasheet. The selected value can then be read or written on port 2.
 
-## Bill of Materials
+## Assembly Instructions
 
-| Reference | Part |
-|-|-|
-| J1/J2 | 2x40 right angle pin header with extra pins removed |
-| U1 | Z84C0010PEG Z80 CPU |
-| U2 | 74HCT574 octal D-type flip-flop |
-| U3 | 74HCT257 quad 2-input multiplexer | 
-| U4 | AS6C4008-55PCN 512K SRAM |
-| U5 | DS1302+ serial real-time clock |
-| Y1 | 32 kHz crystal (Citizen CFS-20632768DZBB or similar) |
-| Q1 | 2N7000 or similar N-channel enhancement mode MOSFET |
-| BT1 | 12mm battery holder (Keystone 3001 or similar) |
-| RN1 | 4x 10K resistor network (Bourns 4605X-AP1-103LF or similar) |
-| R1 | 10K 1/4 watt resistor |
-| C1-C6 | 0.1uf ceramic capacitor |
+- Refer to the picture, [bill of materials](https://github.com/jblang/z80ctrl/blob/master/z80ram/z80ram_bom_REV2.csv), and schematics for your revision to match parts to their labels on the PCB.
+- Insert and solder the components in order from shortest to tallest: diodes, resistors, capacitors, crystal, buttons, sockets, SD breakout, angled pin headers, LED, and finally straight pin headers.
+- Make a solder bump on the GND pad of the battery holder **before** you solder BT1 in place. The battery won't make good contact with the pad otherwise, and it will be hard to add after the fact.
+- **Important**: The RTC requires the six user pins to be connected to the z80ctrl in order to access the SPI bus. If you do not have the user pins connected, you should remove the RTC chip because otherwise it may interfere with operation of the SPI peripherals on the z80ctrl.  The sockets supplied with the Backplane Pro are missing the last 4 pins on the extended header and therefore the chip select line for the RTC will not be connected.  You can add an additional 4 pin female header to the sockets for the z80ctrl and CPU/RAM/RTC board. Also, the SC11x backplanes have jumpers for the user pins that must be installed between the sockets.  
 
-**Important**: Make a solder bump on the GND pad of the battery holder **before** you solder BT1 in place. The battery won't make good contact with the pad otherwise, and it will be hard to add after the fact.
+![](https://raw.githubusercontent.com/jblang/z80ctrl/master/z80ram/board.jpg)
+
+
 
 The RTC (U5) may be omitted if not desired.  If the RTC is omitted, BT1, Y1, R1, and Q1 can also be omitted.  
