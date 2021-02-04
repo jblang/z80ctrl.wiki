@@ -68,7 +68,6 @@ Note: on REV3/REV4 the silkscreen on the back of the board incorrectly identifie
 
 ### REV6
 
-- J9 (CLK/WAIT) jumper should be shorted in the CLK (left) position. The WAIT (right) position is intended to allow the z80ctrl to work with an external clock source but software support for this has not been written yet.
 - J4 (IO WAIT ADDR) allows you to select which range of IO addresses z80ctrl will respond to (None, 00-3FH, 40-7FH, 80-BFH, C0-FFH, or All). The emulated UART and disk drives are in the first range, so you will normally want to set this to the second position (00-3FH) or the last position (All). 
 - J6 (Link) jumpers allow selectively connecting signals to the bus. The signals are labeled next to the jumper on the board.
   - VCC can be connected to provide power from your USB-to-serial adapter for initial programming and testing of the board. It should not be used to power the entire RC2014. The jumper should be removed before the z80ctrl card is inserted in the backplane.
