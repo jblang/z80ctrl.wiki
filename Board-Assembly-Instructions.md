@@ -97,7 +97,7 @@ Note: on REV3/REV4 the silkscreen on the back of the board incorrectly identifie
 
 You will need to obtain the command-line AVR toolchain to build the firmware:
 
-- **Windows**: Download the [AVR toolchain](http://blog.zakkemble.net/avr-gcc-builds/) for Windows.  This includes all necessary tools. Do *not* use WinAVR; it has not been updated since 2010 and will not build z80ctrl correctly.
+- **Windows**: Download the [AVR toolchain](http://blog.zakkemble.net/avr-gcc-builds/) for Windows.  This includes all necessary tools. Do *not* use WinAVR; it has not been updated since 2010 and will not build z80ctrl correctly. Once extracted, the avr-gcc bin (for example `c:\avr-gcc-11.1.0-x64-windows\bin`), directory should be [added to your path](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/). You do not need to follow AVR-GCC instructions for upgrading the Arduino IDE because z80ctrl's build process doesn't use the Arduino IDE.
 - **Linux** (or [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)): Install gcc-avr, avr-libc, avrdude, and make packages from your package manager.
 - **Mac OS X**: Use the [homebrew-avr](https://github.com/osx-cross/homebrew-avr) formulae to install via [Homebrew](https://brew.sh/).  Also install the avrdude package.
 
