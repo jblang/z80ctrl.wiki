@@ -15,4 +15,4 @@
 
 # REV5 Board
 
-The REV5 design is currently untested and should only be used at your own risk.  When manufacturing boards, it is recommended to use the latest tagged revision (currently REV4), not master.
+The REV5 board was a redesign and had several problems that have been fixed in REV6.  Use REV6 instead.
