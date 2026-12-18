@@ -1,1 +1,1 @@
-Visit https://jblang.github.io/z80ctrl/docs/hardware/cpu-ram-rtc.html
+Moved to https://jblang.github.io/z80ctrl/docs/hardware/cpu-ram-rtc.html
