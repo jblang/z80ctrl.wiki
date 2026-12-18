@@ -1,1 +1,1 @@
-Visit https://jblang.github.io/z80ctrl/docs/developer/plans/hardware-designs/front-panel-proposal.html
+Moved to https://jblang.github.io/z80ctrl/docs/developer/plans/hardware-designs/front-panel-proposal.html
