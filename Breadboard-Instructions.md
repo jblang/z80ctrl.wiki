@@ -1,1 +1,1 @@
-Visit https://jblang.github.io/z80ctrl/docs/hardware/breadboard.html
+Moved to https://jblang.github.io/z80ctrl/docs/hardware/breadboard.html
