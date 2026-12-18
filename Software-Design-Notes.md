@@ -1,1 +1,1 @@
-Visit https://jblang.github.io/z80ctrl/docs/developer/firmware-architecture.html
+Moved to https://jblang.github.io/z80ctrl/docs/developer/firmware-architecture.html
