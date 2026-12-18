@@ -1,1 +1,1 @@
-Visit https://jblang.github.io/z80ctrl/docs/hardware/known-issues.html
+Moved to https://jblang.github.io/z80ctrl/docs/hardware/known-issues.html
